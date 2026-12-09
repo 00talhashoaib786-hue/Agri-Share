@@ -7222,6 +7222,13 @@ const T = {
     ad_fuel_auto_on: "وتی روچیگیں تیل ءِ نرخ پدا روشن اَنت۔"
   },
 };
+// Cloud save errors (shown as a toast when Firestore refuses or cannot reach a new listing, booking or request)
+Object.assign(T.en, { sync_fail_t: "Not saved online", sync_fail: "This was saved on this phone only. Other farmers cannot see it yet. Check your internet and sign-in, then try again.", sync_fail_denied: "The server refused this save. Please sign in again and retry. Other farmers cannot see it yet." });
+Object.assign(T.ur, { sync_fail_t: "آن لائن محفوظ نہیں ہوا", sync_fail: "یہ صرف اس فون پر محفوظ ہوا ہے۔ دوسرے کسان ابھی اسے نہیں دیکھ سکتے۔ انٹرنیٹ اور سائن اِن چیک کر کے دوبارہ کوشش کریں۔", sync_fail_denied: "سرور نے یہ محفوظ کرنے سے انکار کیا۔ دوبارہ سائن اِن کر کے کوشش کریں۔ دوسرے کسان ابھی اسے نہیں دیکھ سکتے۔" });
+Object.assign(T.pa, { sync_fail_t: "آن لائن محفوظ نئیں ہویا", sync_fail: "ایہہ صرف ایس فون تے محفوظ ہویا اے۔ دوجے کسان حالے ایہنوں نئیں ویکھ سکدے۔ انٹرنیٹ تے سائن اِن ویکھ کے فیر کوشش کرو۔", sync_fail_denied: "سرور نے ایہہ محفوظ کرن توں انکار کیتا۔ فیر سائن اِن کر کے کوشش کرو۔ دوجے کسان حالے ایہنوں نئیں ویکھ سکدے۔" });
+Object.assign(T.sd, { sync_fail_t: "آن لائن محفوظ نه ٿيو", sync_fail: "اهو صرف هن فون تي محفوظ ٿيو آهي۔ ٻيا هاري اڃا اهو نٿا ڏسي سگهن۔ انٽرنيٽ ۽ سائن ان چيڪ ڪري ٻيهر ڪوشش ڪريو۔", sync_fail_denied: "سرور اهو محفوظ ڪرڻ کان انڪار ڪيو۔ ٻيهر سائن ان ڪري ڪوشش ڪريو۔ ٻيا هاري اڃا اهو نٿا ڏسي سگهن۔" });
+Object.assign(T.ps, { sync_fail_t: "آنلاین خوندي نه شو", sync_fail: "دا یوازې په دې تلیفون کې خوندي شو. نور بزګران یې لا نه شي لیدلی. انټرنیټ او ننوتل وګورئ او بیا هڅه وکړئ.", sync_fail_denied: "سرور دا خوندي کول رد کړل. بیا ننوځئ او هڅه وکړئ. نور بزګران یې لا نه شي لیدلی." });
+Object.assign(T.bal, { sync_fail_t: "آنلائن محفوظ نہ بوت", sync_fail: "اے بس ہمے فون ءَ محفوظ بوتگ۔ دگہ بزگر انگت اشیءَ گندت نہ کن انت۔ انٹرنیٹ ءُ سائن اِن ءَ بچار ءُ پدا جہد کن۔", sync_fail_denied: "سرور ءَ اے محفوظ کنگ نہ منت۔ پدا سائن اِن کن ءُ جہد کن۔ دگہ بزگر انگت اشیءَ گندت نہ کن انت۔" });
 
 const DISTRICT_NAMES = {
   ur: { "Lahore Rural": "لاہور دیہی", Kasur: "قصور", Sheikhupura: "شیخوپورہ", Okara: "اوکاڑہ", Faisalabad: "فیصل آباد", Sahiwal: "ساہیوال" },
@@ -7266,7 +7273,8 @@ const fmtDate = (iso) => {
     return new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
   } catch (e) { return iso; }
 };
-const newBookingId = () => "AS-" + Math.floor(10000 + Math.random() * 89999);
+// time based so two farmers booking at once can never overwrite each other's booking (was a 5 digit random)
+const newBookingId = () => "AS-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(10 + Math.random() * 90);
 
 // terms (optional) = negotiated { rate, transport } that replace the listed values
 function quote(listing, hours, wantOperator, wantTransport, terms, commissionRate = COMMISSION) {
@@ -9292,10 +9300,10 @@ function Marketplace({ fuel = null, t, dn, lang, listings, onBook, filters, setF
     return listings
       .filter((l) => (category === "all" || l.category === category))
       .filter((l) => (province === "all" || (l.province || "PB") === province))
-      .filter((l) => nationwide || l.distance <= radius)
+      .filter((l) => nationwide || !(userLoc && userLoc.lat) || l.distance <= radius)
       .filter((l) => !q || [l.name, l.village, l.district, l.ownerId].join(" ").toLowerCase().includes(q))
       .sort((a, b) => (b.available - a.available) || (a.distance || 0) - (b.distance || 0));
-  }, [listings, category, province, radius, query, nationwide]);
+  }, [listings, category, province, radius, query, nationwide, userLoc]);
   // every active listing in the country for this machine type and search, ignoring distance and province
   const nationwideCount = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -12348,7 +12356,10 @@ function ConsultantCard({ t, lang, request, onSendLead, requireAuth, autoSent })
   );
 }
 
-function ZeroSupplyFallback({ t, dn, lang = "en", session, requireAuth, saveDemand, toast, dieselPrice, request, canExpand, onExpand, pickCategory, onSendLead, autoSent }) {
+function ZeroSupplyFallback({ t, dn, lang = "en", session: sessionProp, requireAuth: requireAuthProp, saveDemand, toast, dieselPrice, request, canExpand, onExpand, pickCategory, onSendLead, autoSent }) {
+  // a guest who signs in from a gated action gets the old closure re-run: point it at the fresh session
+  let session = sessionProp;
+  const requireAuth = (fn) => requireAuthProp((fresh) => { if (fresh) session = fresh; fn(fresh); });
   const [cat, setCat] = useState(request.category && request.category !== "all" ? request.category : "tractor");
   const [phone, setPhone] = useState((session && session.phone) || "");
   const [phoneErr, setPhoneErr] = useState("");
@@ -12363,7 +12374,7 @@ function ZeroSupplyFallback({ t, dn, lang = "en", session, requireAuth, saveDema
   const estimates = [15, 25, 40].map((km) => ({ km, q: liveQuote({ rate, hours, km, category, rentType: request.rentType || "dry", dieselPrice }) }));
 
   const record = (type) => ({
-    id: (type === "agent_dispatch" ? "AD-" : "PD-") + Math.floor(10000 + Math.random() * 89999),
+    id: (type === "agent_dispatch" ? "AD-" : "PD-") + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase(),
     type, status: "waiting", createdAt: Date.now(), country: request.country || CUR.id,
     category, model: request.model || "", district, province: request.province || (request.loc && request.loc.province) || "",
     village: request.village || "", lat: request.loc ? request.loc.lat : null, lng: request.loc ? request.loc.lng : null,
@@ -12375,7 +12386,7 @@ function ZeroSupplyFallback({ t, dn, lang = "en", session, requireAuth, saveDema
   const saveDemandContact = (rec, phoneNo) => {
     if (!session) return;
     writeDoc(COL.demandContacts, rec.id, { demandId: rec.id, renterUid: session.uid, renterName: session.name || "", renterEmail: session.email || "", renterPhone: phoneNo || session.phone || "", assignedOwnerUid: "", createdAt: Date.now() })
-      .catch((e) => console.warn("[PakAgriShare] Demand contact not saved:", e && e.code));
+      .catch(cloudFail("Demand contact"));
   };
   const sendAgent = () => {
     const digits = phone.replace(/[\s-+]/g, "");
@@ -12497,7 +12508,7 @@ function WaitingDemand({ t, dn, demand, session, onList, requests = [], myListin
   const reqDistrict = (r) => (r.loc && r.loc.district) || String(r.village || "").split(",").slice(-1)[0];
   // requests routed to my machines first, then open requests in my district
   const routedToMe = (r) => Array.isArray(r.matchedOwnerUids) && r.matchedOwnerUids.includes(session.uid);
-  const openReqs = session && session.uid ? requests.filter((r) => r.status === "open" && (r.country || "PK") === CUR.id && !r.own && !isCleared("rq:" + r.id) && (routedToMe(r) || inMyDistrict(reqDistrict(r))))
+  const openReqs = session && session.uid ? requests.filter((r) => r.status === "open" && (r.country || "PK") === CUR.id && !r.own && !isCleared("rq:" + r.id) && (routedToMe(r) || myDistricts.size === 0 || inMyDistrict(reqDistrict(r))))
     .sort((a, b) => (routedToMe(b) - routedToMe(a)) || b.createdAt - a.createdAt).slice(0, 10) : [];
   return (
     <div data-tour="owner-requests" className="mb-5 rounded-2xl border border-gold/60 bg-gold/10 p-4">
@@ -12531,7 +12542,10 @@ function WaitingDemand({ t, dn, demand, session, onList, requests = [], myListin
 
 const startRateFor = (cat) => (CUR.id === "PK" ? round50(askFor(cat, BASE_ASK[cat] || 2000) * 0.92) : fromLocal(Math.round(toLocal(askFor(cat, BASE_ASK[cat] || 2000) * 0.92))));
 
-function LiveRequest({ promoFor = () => null, fuel = null, initialCat = null, ecoActive = false, t, dn, lang, listings, session, requireAuth, createBooking, setTab, toast, dieselPrice, userLoc, liveRequests, saveRequest, country = "PK", setCountry, onVoucher, demoMode = false, saveDemand, sendLead }) {
+function LiveRequest({ promoFor = () => null, fuel = null, initialCat = null, ecoActive = false, t, dn, lang, listings, session: sessionProp, requireAuth: requireAuthProp, createBooking, setTab, toast, dieselPrice, userLoc, liveRequests, saveRequest, country = "PK", setCountry, onVoucher, demoMode = false, saveDemand, sendLead }) {
+  // a guest who signs in from a gated action gets the old closure re-run: point it at the fresh session
+  let session = sessionProp;
+  const requireAuth = (fn) => requireAuthProp((fresh) => { if (fresh) session = fresh; fn(fresh); });
   const [autoLeadFor, setAutoLeadFor] = useState(null); // request id whose lead was sent automatically
   const startLoc = () => {
     const cand = userLoc || (session && session.location);
@@ -12638,10 +12652,10 @@ function LiveRequest({ promoFor = () => null, fuel = null, initialCat = null, ec
     e.preventDefault();
     if (!f.loc) { setLocErr(true); scrollTo(formRef); return; }
     requireAuth(() => {
-      const r = { ...f, country: CUR.id, id: "RQ-" + Math.floor(10000 + Math.random() * 89999), rate: Math.max(1, Number(f.rate) || 0), hours: Math.min(16, Math.max(1, Number(f.hours) || 1)), createdAt: Date.now(), status: "open", tierReached: 1, renterUid: session ? session.uid : null, renterName: session ? session.name : "" };
+      const r = { ...f, country: CUR.id, id: "RQ-" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase(), rate: Math.max(1, Number(f.rate) || 0), hours: Math.min(16, Math.max(1, Number(f.hours) || 1)), createdAt: Date.now(), status: "open", tierReached: 1, renterUid: session ? session.uid : null, renterName: session ? session.name : "" };
       // renter email / phone go to the private request_contacts/{requestId} (renter, accepted owner, founder)
       if (session) writeDoc(COL.reqContacts, r.id, { requestId: r.id, renterUid: session.uid, renterName: session.name || "", renterEmail: session.email || "", renterPhone: session.phone || "", createdAt: Date.now() })
-        .catch((e) => console.warn("[PakAgriShare] Request contact not saved:", e && e.code));
+        .catch(cloudFail("Request contact"));
       // attach every REAL owner whose machine matches within 40 km, so the request lands in their Owner Portal
       const matched = buildOwnerPool(r.village, r.category, geoListings(r.loc).filter((l) => !isSeedListing(l)), r.model, false).filter((o) => o.registered && o.ownerUid && o.distance <= MATCH_RADIUS_KM);
       r.matchedOwnerUids = [...new Set(matched.map((o) => o.ownerUid))];
@@ -13245,7 +13259,10 @@ function LandForm({ t, lang, session, onCreate }) {
   );
 }
 
-function LandLease({ notifyFounder = () => {}, t, dn, lang, session, requireAuth, toast, userLoc, landListings, landRequests, landBookings, setLandListings, saveLandRequest, saveLandBooking, sendLead, ecoActive, archive }) {
+function LandLease({ notifyFounder = () => {}, t, dn, lang, session: sessionProp, requireAuth: requireAuthProp, toast, userLoc, landListings, landRequests, landBookings, setLandListings, saveLandRequest, saveLandBooking, sendLead, ecoActive, archive }) {
+  // a guest who signs in from a gated action gets the old closure re-run: point it at the fresh session
+  let session = sessionProp;
+  const requireAuth = (fn) => requireAuthProp((fresh) => { if (fresh) session = fresh; fn(fresh); });
   const [sub, setSub] = useState("find");
   const [agreement, setAgreement] = useState(null);
   const [contactShown, setContactShown] = useState({});
@@ -13253,16 +13270,16 @@ function LandLease({ notifyFounder = () => {}, t, dn, lang, session, requireAuth
   const rtl = (LANGS.find((l) => l.code === lang) || {}).dir === "rtl";
 
   // ---------- search ----------
-  const [fl, setFl] = useState({ loc: userLoc || (session && session.location) || null, radius: MATCH_RADIUS_KM, minAcres: 0, water: "any", budget: 0 });
+  const [fl, setFl] = useState({ loc: userLoc || null, radius: MATCH_RADIUS_KM, minAcres: 0, water: "any", budget: 0 });
   const withKm = useMemo(() => landListings
     .filter((l) => (l.status || "approved") === "approved")
     .map((l) => ({ ...l, km: fl.loc && fl.loc.lat ? kmToListing(fl.loc, l) : null })), [landListings, fl.loc]);
   const results = withKm
-    .filter((l) => l.km == null || l.km <= fl.radius)
+    .filter((l) => !Number.isFinite(l.km) || l.km <= fl.radius)
     .filter((l) => landAcres(l) >= (Number(fl.minAcres) || 0))
     .filter((l) => fl.water === "any" || l.water === fl.water)
     .filter((l) => !(Number(fl.budget) > 0) || l.rateType === "total" || Number(l.rate) <= Number(fl.budget))
-    .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (a.km ?? 9999) - (b.km ?? 9999));
+    .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (Number.isFinite(a.km) ? a.km : 9999) - (Number.isFinite(b.km) ? b.km : 9999) || (b.createdAt || 0) - (a.createdAt || 0));
 
   // ---------- lease request on a listing ----------
   const [reqFor, setReqFor] = useState(null);
@@ -13287,7 +13304,7 @@ function LandLease({ notifyFounder = () => {}, t, dn, lang, session, requireAuth
     notifyFounder({ kind: "land", what: "Lease request", id: b.id, district: b.district, village: b.village, qty: b.acres, total: b.total, review: reqReview });
     setReqReview(false);
     // tenant contact is private; the land owner is the counterparty who may read it
-    writeDoc(COL.landReqContacts, b.id, { requestId: b.id, renterUid: session.uid, renterName: session.name || "", renterEmail: session.email || "", renterPhone: session.phone || "", acceptedUid: l.ownerUid || "", createdAt: Date.now() }).catch((e) => console.warn("[PakAgriShare] Land contact not saved:", e && e.code));
+    writeDoc(COL.landReqContacts, b.id, { requestId: b.id, renterUid: session.uid, renterName: session.name || "", renterEmail: session.email || "", renterPhone: session.phone || "", acceptedUid: l.ownerUid || "", createdAt: Date.now() }).catch(cloudFail("Land contact"));
     setReqFor(null);
     setReqSent((s) => ({ ...s, [l.id]: b.id }));
     toast(t("ld_req_sent"), { title: t("ld_req_sent_t"), ms: 6000 });
@@ -13305,7 +13322,7 @@ function LandLease({ notifyFounder = () => {}, t, dn, lang, session, requireAuth
       saveLandRequest(r);
       notifyFounder({ kind: "land", what: "Zameen Ki Boli (land wanted)", id: r.id, district: r.district, village: r.village, qty: r.acres, rate: r.budget, review: bf.reviewRequested });
       setBf((s) => ({ ...s, reviewRequested: false }));
-      writeDoc(COL.landReqContacts, r.id, { requestId: r.id, renterUid: session.uid, renterName: session.name || "", renterEmail: session.email || "", renterPhone: session.phone || "", acceptedUid: "", createdAt: Date.now() }).catch((e2) => console.warn("[PakAgriShare] Land demand contact not saved:", e2 && e2.code));
+      writeDoc(COL.landReqContacts, r.id, { requestId: r.id, renterUid: session.uid, renterName: session.name || "", renterEmail: session.email || "", renterPhone: session.phone || "", acceptedUid: "", createdAt: Date.now() }).catch(cloudFail("Land demand contact"));
       if (!near.length && sendLead) sendLead({ category: "land", district: bf.loc.district, village: locLabel(bf.loc), hours: null, rate: r.budget, requestId: r.id }, true).catch(() => {});
       toast(t("ld_boli_posted"), { title: t("ld_tab_boli") });
       setSub("mine");
@@ -13334,7 +13351,7 @@ function LandLease({ notifyFounder = () => {}, t, dn, lang, session, requireAuth
   const cl = archive ? archive.set("owner") : new Set();
   const clearKeys = (keys) => { const n = archive ? archive.clear("owner", keys) : 0; toast(n ? t("arc_cleared_n").replace("{n}", n) : t("arc_none_read")); };
   const restoreKey = (k) => { if (archive) archive.restore("owner", k); toast(t("arc_restored")); };
-  const openDemand = uid ? landRequests.filter((r) => r.status === "open" && r.renterUid !== uid && !cl.has("lr:" + r.id) && (myDistricts.has(normDistrict(r.district)) || (r.matchedOwnerUids || []).includes(uid))) : [];
+  const openDemand = uid ? landRequests.filter((r) => r.status === "open" && r.renterUid !== uid && !cl.has("lr:" + r.id) && (myDistricts.size === 0 || myDistricts.has(normDistrict(r.district)) || (r.matchedOwnerUids || []).includes(uid))) : [];
   const [offerRates, setOfferRates] = useState({});
   const sendOffer = (r) => {
     const rate = Math.round(Number(offerRates[r.id]) || 0);
@@ -13412,7 +13429,7 @@ function LandLease({ notifyFounder = () => {}, t, dn, lang, session, requireAuth
       {sub === "find" && (
         <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
           <aside className="h-fit space-y-3 rounded-2xl border border-soil/10 bg-white p-4 shadow-sm">
-            <LocationField t={t} lang={lang} id="ldf-loc" label={t("ld_district")} value={fl.loc} placeholder={t("ld_myloc_hint")} onChange={(loc) => loc && setFl((s) => ({ ...s, loc }))} />
+            <LocationField t={t} lang={lang} id="ldf-loc" label={t("ld_district")} value={fl.loc} placeholder={t("ld_myloc_hint")} allowClear onChange={(loc) => setFl((s) => ({ ...s, loc: loc || null }))} />
             <Field label={t("ld_filter_radius")} htmlFor="ldf-r"><select id="ldf-r" value={fl.radius} onChange={(e) => setFl((s) => ({ ...s, radius: Number(e.target.value) }))} className={inputCls + " pe-7 text-sm"}>{[15, 25, MATCH_RADIUS_KM].map((r) => <option key={r} value={r}>{r} km</option>)}</select></Field>
             <Field label={t("ld_filter_acres")} htmlFor="ldf-a"><input id="ldf-a" type="number" min="0" value={fl.minAcres} onChange={(e) => setFl((s) => ({ ...s, minAcres: e.target.value }))} className={inputCls} dir="ltr" /></Field>
             <Field label={t("ld_water")} htmlFor="ldf-w"><select id="ldf-w" value={fl.water} onChange={(e) => setFl((s) => ({ ...s, water: e.target.value }))} className={inputCls + " pe-7 text-sm"}><option value="any">{t("w_any")}</option>{LAND_WATER.map((w) => <option key={w} value={w}>{t("w_" + w)}</option>)}</select></Field>
@@ -13477,7 +13494,7 @@ function LandLease({ notifyFounder = () => {}, t, dn, lang, session, requireAuth
         if (!f.reviewRequested) delete l.reviewRequested;
         setLandListings((ls) => [...ls, l]);
         notifyFounder({ kind: "land", what: "Land listed for lease", id, phone: String(ownerPhone || "").replace(/[\s-]/g, ""), district: l.district, village: l.village || l.title, qty: f.acres, rate: l.rate, total: f.total, review: !!f.reviewRequested });
-        writeDoc(COL.landContacts, id, { listingId: id, ownerUid: session.uid, ownerName: session.name || "", ownerPhone: String(ownerPhone || "").replace(/[\s-]/g, ""), ownerEmail: session.email || "", acceptedUids: [], createdAt: Date.now() }).catch((e) => console.warn("[PakAgriShare] Land owner contact not saved:", e && e.code));
+        writeDoc(COL.landContacts, id, { listingId: id, ownerUid: session.uid, ownerName: session.name || "", ownerPhone: String(ownerPhone || "").replace(/[\s-]/g, ""), ownerEmail: session.email || "", acceptedUids: [], createdAt: Date.now() }).catch(cloudFail("Land owner contact"));
         toast(t("ld_listed"), { title: t("nav_land") });
         setSub("mine");
       })} />}
@@ -14216,7 +14233,10 @@ function GuidedTour({ t, onClose, goTab = () => {} }) {
   );
 }
 
-function AgriMandi({ notifyFounder = () => {}, walletBal = 0, onLowWallet = () => {}, promoUsed = null, t, dn, lang, session, requireAuth, bookings, mandiPosts, saveMandi, settleFinancing, userLoc, setTab, toast, demoMode = false }) {
+function AgriMandi({ notifyFounder = () => {}, walletBal = 0, onLowWallet = () => {}, promoUsed = null, t, dn, lang, session: sessionProp, requireAuth: requireAuthProp, bookings, mandiPosts, saveMandi, settleFinancing, userLoc, setTab, toast, demoMode = false }) {
+  // a guest who signs in from a gated action gets the old closure re-run: point it at the fresh session
+  let session = sessionProp;
+  const requireAuth = (fn) => requireAuthProp((fresh) => { if (fresh) session = fresh; fn(fresh); });
   const startLoc = userLoc || (session && session.location) || null; // no sample village pre-filled
   const [errs, setErrs] = useState({});
   const [f, setF] = useState(() => ({ crop: "wheat", qty: 100, grade: "A", loc: startLoc, village: locLabel(startLoc), rate: "", wallet: "jazzcash", walletNo: (session && session.phone) || "" }));
@@ -14282,13 +14302,13 @@ function AgriMandi({ notifyFounder = () => {}, walletBal = 0, onLowWallet = () =
     const er = validateCrop(); setErrs(er);
     if (Object.keys(er).length) return;
     requireAuth(() => {
-      const p = { ...f, cropName: f.crop === "other" ? String(f.cropName || "").trim().slice(0, 40) : "", id: "AM-" + Math.floor(10000 + Math.random() * 89999), qty: Math.max(1, Number(f.qty) || 1), rate: Math.max(100, Number(f.rate) || 0), status: "open", createdAt: Date.now(), sellerUid: session ? session.uid : null, sellerName: session ? session.name : "" };
+      const p = { ...f, cropName: f.crop === "other" ? String(f.cropName || "").trim().slice(0, 40) : "", id: "AM-" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase(), qty: Math.max(1, Number(f.qty) || 1), rate: Math.max(100, Number(f.rate) || 0), status: "open", createdAt: Date.now(), sellerUid: session ? session.uid : null, sellerName: session ? session.name : "" };
       const vlink = safeHttps(media.videoUrl);
       const thumb = (media.photos[0] && media.photos[0].thumb) || "";
       Object.assign(p, { photoCount: media.photos.length, hasVideo: !!media.video, ...(thumb ? { thumb } : {}), ...(vlink ? { videoUrl: vlink } : {}) });
       const localMedia = { photos: media.photos, video: media.video, videoUrl: vlink };
       if (session) {
-        const warnMedia = (e) => console.warn("[PakAgriShare] Crop media not saved:", e && e.code);
+        const warnMedia = cloudFail("Crop media");
         media.photos.forEach((ph, i) => writeDoc(COL.cropMedia, `${p.id}_p${i}`, { cropId: p.id, sellerUid: session.uid, kind: "photo", data: ph.full, createdAt: p.createdAt }).catch(warnMedia));
         if (media.video) writeDoc(COL.cropMedia, `${p.id}_v`, { cropId: p.id, sellerUid: session.uid, kind: "video", data: media.video, createdAt: p.createdAt }).catch(warnMedia);
       }
@@ -14296,7 +14316,7 @@ function AgriMandi({ notifyFounder = () => {}, walletBal = 0, onLowWallet = () =
       // mandi_crops document never carries them. The full post (with wallet) stays only in this browser for the sale screen.
       const { walletNo, sellerEmail: _noEmail, sellerPhone: _noPhone, ...pub } = p;
       if (session) writeDoc(COL.cropContacts, p.id, { cropId: p.id, sellerUid: session.uid, sellerName: session.name || "", sellerEmail: session.email || "", sellerPhone: String(walletNo || "").replace(/[\s-]/g, ""), wallet: p.wallet, createdAt: Date.now() })
-        .catch((e) => console.warn("[PakAgriShare] Crop contact not saved:", e && e.code));
+        .catch(cloudFail("Crop contact"));
       saveMandi(pub);
       notifyFounder({ kind: "crop", what: cropName(t, p), id: p.id, phone: String(walletNo || "").replace(/[\s-]/g, ""), district: p.district || "", village: p.village || "", qty: p.qty, rate: p.rate, total: Math.round(p.qty * p.rate) });
       setPost(p); setReceipt(null); setBids([]); setPicked(null); setConfirm({ ...p, media: localMedia }); setMedia({ photos: [], video: "", videoUrl: "" });
@@ -16308,6 +16328,11 @@ const sortKeys = (v) => {
 };
 const stableJson = (v) => JSON.stringify(sortKeys(v));
 const docKey = (id) => String(id).replace(/\//g, "_");
+// a private contact / media write that failed: log it and show the "not saved online" toast
+const cloudFail = (label) => (e) => {
+  console.warn(`[PakAgriShare] ${label} not saved:`, e && e.code);
+  try { window.dispatchEvent(new CustomEvent("agrishare:write-failed", { detail: { key: label, code: (e && e.code) || "write-failed" } })); } catch (_) { /* old browsers */ }
+};
 
 // Collections the rules keep private to signed-in members (they hold names, phones and wallet numbers).
 // Signed-out visitors don't listen to them at all, so the console has no permission-denied noise.
@@ -16332,6 +16357,7 @@ function useCollectionSync(key, items, setItems, authUid, report, queries) {
     writeDoc(name, id, it).catch((e) => {
       if (synced.current) synced.current.delete(id);
       console.warn(`[PakAgriShare] Firestore write ${name}/${id} failed:`, e && e.code, e && e.message);
+      try { window.dispatchEvent(new CustomEvent("agrishare:write-failed", { detail: { key, id, code: (e && e.code) || "write-failed" } })); } catch (_) { /* old browsers */ }
       if (e && e.code === "permission-denied") { failed.current.add(id); report(key, "denied", "permission-denied (write)"); }
       else report(key, syncState(e), (e && e.code) || "write-failed");
     });
@@ -16375,7 +16401,14 @@ function useCollectionSync(key, items, setItems, authUid, report, queries) {
       if (stableJson(next) !== stableJson(itemsRef.current)) setItems(next);
       toPush.forEach(push);
       report(key, failed.current.size ? "denied" : meta.fromCache ? "offline" : "live", failed.current.size ? "permission-denied (write)" : "");
-    }, (err) => { synced.current = null; report(key, syncState(err), (err && (err.code || err.message)) || "error"); }, queries);
+    }, (err) => {
+      synced.current = null;
+      report(key, syncState(err), (err && (err.code || err.message)) || "error");
+      // a signed-in member whose listener is refused cannot upload anything either: tell them
+      if (authUid && !readOnly && err && err.code === "permission-denied") {
+        try { window.dispatchEvent(new CustomEvent("agrishare:write-failed", { detail: { key, code: "permission-denied" } })); } catch (_) { /* old browsers */ }
+      }
+    }, queries);
     return () => { clearTimeout(slow); unsub(); };
   }, [authUid, queryKey]); // eslint-disable-line
 
@@ -16573,6 +16606,20 @@ function App() {
   const [voucherId, setVoucherId] = useState(null);
   const [activityOpen, setActivityOpen] = useState(false);
   const dismissToast = (id) => setToasts((ts) => ts.filter((x) => x.id !== id));
+  // a listing / booking / request that Firestore refused stays on this device only: say so instead of failing silently
+  const syncFailAt = useRef({});
+  useEffect(() => {
+    const onFail = (ev) => {
+      const d = (ev && ev.detail) || {};
+      const k = (d.key || "") + ":" + (d.code || "");
+      if (Date.now() - (syncFailAt.current[k] || 0) < 15000) return;
+      syncFailAt.current[k] = Date.now();
+      toast(t(d.code === "permission-denied" ? "sync_fail_denied" : "sync_fail"), { type: "error", title: t("sync_fail_t"), ms: 8000 });
+    };
+    window.addEventListener("agrishare:write-failed", onFail);
+    return () => window.removeEventListener("agrishare:write-failed", onFail);
+  }, [toast]); // eslint-disable-line
+
 
   const setTab = (key, sub) => {
     setTabState(key);
@@ -16593,7 +16640,7 @@ function App() {
     const then = auth && auth.then;
     setAuth(null);
     toast((r.type === "signup" ? t("toast_registered") : t("toast_welcome").replace("{name}", r.session.name.split(" ")[0])) + (r.localOnly ? " " + t("au_local_note") : ""));
-    if (then) setTimeout(then, 0);
+    if (then) setTimeout(() => then(r.session), 0);
   };
   // Complete sign-out: Firebase sign-out, every PakAgriShare key in localStorage/sessionStorage, the Firestore
   // offline cache, then a clean reload. (Resetting synced state in place would make the sync engine treat the
@@ -16990,7 +17037,7 @@ function App() {
     const renterEmail = details.channel === "ussd" ? "" : session ? session.email || "" : "";
     if (session && (renterEmail || details.renterPhone)) {
       writeDoc(COL.bookingContacts, id, { bookingId: id, renterUid: session.uid, ownerUid: listing.ownerUid || "", renterName: details.renterName || "", renterEmail, renterPhone: details.renterPhone || "", createdAt: now })
-        .catch((e) => console.warn("[PakAgriShare] Booking contact not saved:", e && e.code));
+        .catch(cloudFail("Booking contact"));
     }
     const sync = cloud.overall === "live" || cloud.overall === "partial" ? t("toast_synced") : t("toast_local");
     if (!silent) toast((details.offer ? t("toast_offer") : t("toast_booked")) + " " + sync, { title: t(details.offer ? "toast_offer_t" : "toast_booked_t"), action: { label: t("act_view_voucher"), run: () => setVoucherId(id) } });
@@ -17023,14 +17070,17 @@ function App() {
     if (!silent) toast(t({ confirmed: "toast_confirmed", declined: "toast_declined", completed: "toast_completed", feedback: "toast_feedback", cancelled: "toast_cancelled", countered: "toast_countered" }[status]));
   };
 
-  const addListing = (f) => {
+  const addListing = (f, fresh) => {
+    // a listing without an owner uid is refused by Firestore and would stay on this phone only
+    if (!accounts.session && !(fresh && fresh.uid)) { openAuth("signup", t("au_need"), (s2) => addListing(f, s2)); return; }
+    const session = (fresh && fresh.uid) ? fresh : accounts.session;
     const { ownerPhone: contactPhone, ownerEmail: _dropEmail, ...pub } = f;
     const l = { ...pub, id: "U" + Date.now(), ownerId: "AS-" + Math.floor(2000 + Math.random() * 7000), ownerUid: session ? session.uid : null, rating: 5.0, available: true, status: "approved", isVerified: false, submittedAt: Date.now() };
     setListings((ls) => [...ls, l]);
     // contact details are private: listing_contacts/{listingId} (owner + founder only)
     const contact = { listingId: l.id, ownerUid: l.ownerUid, ownerName: l.ownerName || "", ownerPhone: contactPhone || "", ownerEmail: session ? session.email : "", createdAt: Date.now() };
     setContacts((c) => ({ ...c, [l.id]: contact }));
-    writeDoc(COL.contacts, l.id, contact).catch((e) => console.warn("[PakAgriShare] Owner contact not saved:", e && e.code));
+    writeDoc(COL.contacts, l.id, contact).catch(cloudFail("Owner contact"));
     setFilters((fl) => ({ ...fl, radius: Math.max(fl.radius, Math.ceil(l.distance)) }));
     toast(t("toast_listed"));
     // cold start: tell the new owner about farmers already waiting for this machine in their district

@@ -156,7 +156,10 @@ service cloud.firestore {
 
     // renter email / phone never go on this shared document (see booking_contacts)
     match /bookings/{id} {
-      allow read, delete: if signedIn();
+      allow read: if signedIn();
+      // only the farmer, the machine owner or an admin may remove a booking (was: any member)
+      allow delete: if isAdmin() || (signedIn() && (resource.data.get('renterUid', '') == request.auth.uid
+        || resource.data.get('ownerUid', '') == request.auth.uid));
       allow create: if signedIn() && smallDoc() && !request.resource.data.keys().hasAny(['renterEmail', 'renterPhone']);
       allow update: if signedIn() && smallDoc()
         && (isFounder() || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['renterEmail', 'renterPhone']));
@@ -172,7 +175,9 @@ service cloud.firestore {
     }
     // renter email / phone never go on this shared document (see request_contacts)
     match /indrive_requests/{id} {
-      allow read, delete: if signedIn();
+      allow read: if signedIn();
+      // only the farmer who posted it or an admin may remove a request (was: any member)
+      allow delete: if isAdmin() || (signedIn() && resource.data.get('renterUid', '') == request.auth.uid);
       allow create: if signedIn() && smallDoc() && !request.resource.data.keys().hasAny(['renterEmail', 'renterPhone']);
       allow update: if signedIn() && smallDoc()
         && (isFounder() || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['renterEmail', 'renterPhone']));
