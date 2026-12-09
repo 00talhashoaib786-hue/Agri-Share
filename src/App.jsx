@@ -395,6 +395,29 @@ const RTL_FALLBACK = "ur";
 
 const T = {
   en: {
+    kc_title: "Kisan Munafa & Rental Calculator",
+    kc_sub: "Check your direct-sale profit or monthly machine rental income.",
+    kc_mode_crop: "Crop profit",
+    kc_mode_rental: "Machine rental",
+    kc_crop: "Crop",
+    kc_weight: "Weight (maunds)",
+    kc_rate_maund: "Rate per maund (PKR)",
+    kc_hours_day: "Hours per day",
+    kc_rate_hour: "Rate per hour (PKR)",
+    kc_days_month: "Days per month",
+    kc_calc: "Calculate",
+    kc_calculating: "Calculating...",
+    kc_total_crop: "Direct sale total",
+    kc_via_mm: "Via middleman (after 18% cut)",
+    kc_saved: "Extra you keep",
+    kc_total_rental: "Estimated monthly income",
+    kc_daily: "Per day",
+    kc_hours_total: "Total hours",
+    kc_broker_saved: "Broker cut you avoid (18%)",
+    kc_src_py: "Calculated live on the PakAgriShare Python server",
+    kc_src_local: "Offline estimate, calculated on your device",
+    kc_err_input: "Please enter a number greater than zero in every field (max 24 hours a day, 31 days a month).",
+    kc_note: "Estimate only. Real mandi rates, hours and costs can change.",
     promo_saved_line: "Launch Bonus: 1% Service Fee Waived (Saved {amt})",
     wa_share: "Share on WhatsApp",
     wa_share_req_hint: "Share your request in village WhatsApp groups so more owners see it.",
@@ -1668,6 +1691,29 @@ const T = {
     ad_fuel_auto_on: "Automatic daily fuel rates are on again."
   },
   ur: {
+    kc_title: "کسان منافع اور کرایہ کیلکولیٹر",
+    kc_sub: "براہ راست فروخت کا منافع یا مشین کے ماہانہ کرایہ کی آمدنی دیکھیں۔",
+    kc_mode_crop: "فصل کا منافع",
+    kc_mode_rental: "مشین کا کرایہ",
+    kc_crop: "فصل",
+    kc_weight: "وزن (من)",
+    kc_rate_maund: "فی من ریٹ (روپے)",
+    kc_hours_day: "روزانہ گھنٹے",
+    kc_rate_hour: "فی گھنٹہ ریٹ (روپے)",
+    kc_days_month: "ماہانہ دن",
+    kc_calc: "حساب لگائیں",
+    kc_calculating: "حساب ہو رہا ہے...",
+    kc_total_crop: "براہ راست فروخت کی کل رقم",
+    kc_via_mm: "آڑھتی کے ذریعے (18٪ کٹوتی کے بعد)",
+    kc_saved: "اضافی بچت آپ کی",
+    kc_total_rental: "اندازاً ماہانہ آمدنی",
+    kc_daily: "روزانہ",
+    kc_hours_total: "کل گھنٹے",
+    kc_broker_saved: "دلال کی کٹوتی جو بچی (18٪)",
+    kc_src_py: "پاک ایگری شیئر کے Python سرور پر براہ راست حساب",
+    kc_src_local: "آف لائن اندازہ، آپ کے فون پر حساب",
+    kc_err_input: "ہر خانے میں صفر سے بڑا عدد لکھیں (روزانہ زیادہ سے زیادہ 24 گھنٹے، مہینے میں 31 دن)۔",
+    kc_note: "صرف اندازہ ہے۔ اصل منڈی ریٹ، گھنٹے اور خرچ بدل سکتے ہیں۔",
     promo_saved_line: "لانچ بونس: 1% سروس فیس معاف ({amt} کی بچت)",
     wa_share: "واٹس ایپ پر شیئر کریں",
     wa_share_req_hint: "اپنی درخواست گاؤں کے واٹس ایپ گروپس میں شیئر کریں تاکہ زیادہ مالکان دیکھیں۔",
@@ -2941,6 +2987,29 @@ const T = {
     ad_fuel_auto_on: "خودکار روزانہ ایندھن ریٹ دوبارہ چالو ہیں۔"
   },
   pa: {
+    kc_title: "کسان منافع تے کرایہ کیلکولیٹر",
+    kc_sub: "سدھی وکری دا منافع یا مشین دے مہینے دے کرائے دی آمدن ویکھو۔",
+    kc_mode_crop: "فصل دا منافع",
+    kc_mode_rental: "مشین دا کرایہ",
+    kc_crop: "فصل",
+    kc_weight: "وزن (من)",
+    kc_rate_maund: "فی من ریٹ (روپئے)",
+    kc_hours_day: "روز دے گھنٹے",
+    kc_rate_hour: "فی گھنٹہ ریٹ (روپئے)",
+    kc_days_month: "مہینے دے دن",
+    kc_calc: "حساب لاؤ",
+    kc_calculating: "حساب ہو رہیا اے...",
+    kc_total_crop: "سدھی وکری دی کل رقم",
+    kc_via_mm: "آڑھتی راہیں (18٪ کٹوتی مگروں)",
+    kc_saved: "تہاڈی وادھو بچت",
+    kc_total_rental: "اندازاً مہینے دی آمدن",
+    kc_daily: "روزانہ",
+    kc_hours_total: "کل گھنٹے",
+    kc_broker_saved: "دلال دی کٹوتی جیہڑی بچی (18٪)",
+    kc_src_py: "پاک ایگری شیئر دے Python سرور تے سدھا حساب",
+    kc_src_local: "آف لائن اندازہ، تہاڈے فون تے حساب",
+    kc_err_input: "ہر خانے وچ صفر توں وڈا عدد لکھو (روز دے ودھ توں ودھ 24 گھنٹے، مہینے وچ 31 دن)۔",
+    kc_note: "صرف اندازہ اے۔ اصل منڈی ریٹ، گھنٹے تے خرچ بدل سکدے نیں۔",
     promo_saved_line: "لانچ بونس: 1% سروس فیس معاف ({amt} دی بچت)",
     wa_share: "واٹس ایپ تے شیئر کرو",
     wa_share_req_hint: "اپنی درخواست پنڈ دے واٹس ایپ گروپاں وچ شیئر کرو تاں جو ہور مالک ویکھن۔",
@@ -4117,6 +4186,29 @@ const T = {
     ad_fuel_auto_on: "آٹو روزانہ تیل ریٹ مڑ چالو نیں۔"
   },
   sd: {
+    kc_title: "هاري منافعو ۽ ڪرائي ڪيلڪيوليٽر",
+    kc_sub: "سڌي وڪري جو منافعو يا مشين جي مهيني جي ڪرائي جي آمدني ڏسو.",
+    kc_mode_crop: "فصل جو منافعو",
+    kc_mode_rental: "مشين جو ڪرايو",
+    kc_crop: "فصل",
+    kc_weight: "وزن (مڻ)",
+    kc_rate_maund: "في مڻ اگهه (رپيا)",
+    kc_hours_day: "روزانو ڪلاڪ",
+    kc_rate_hour: "في ڪلاڪ اگهه (رپيا)",
+    kc_days_month: "مهيني جا ڏينهن",
+    kc_calc: "حساب ڪريو",
+    kc_calculating: "حساب ٿي رهيو آهي...",
+    kc_total_crop: "سڌي وڪري جي ڪل رقم",
+    kc_via_mm: "آڙهتي ذريعي (18٪ ڪٽوتي کانپوءِ)",
+    kc_saved: "توهان جي اضافي بچت",
+    kc_total_rental: "اندازاً مهيني جي آمدني",
+    kc_daily: "روزانو",
+    kc_hours_total: "ڪل ڪلاڪ",
+    kc_broker_saved: "دلال جي ڪٽوتي جيڪا بچي (18٪)",
+    kc_src_py: "پاڪ ايگري شيئر جي Python سرور تي سڌو حساب",
+    kc_src_local: "آف لائين اندازو، توهان جي فون تي حساب",
+    kc_err_input: "هر خاني ۾ ٻڙي کان وڏو انگ لکو (روزانو وڌ ۾ وڌ 24 ڪلاڪ، مهيني ۾ 31 ڏينهن).",
+    kc_note: "صرف اندازو آهي. اصل منڊي اگهه، ڪلاڪ ۽ خرچ بدلجي سگهن ٿا.",
     promo_saved_line: "لانچ بونس: 1% سروس في معاف ({amt} جي بچت)",
     wa_share: "واٽس ايپ تي شيئر ڪريو",
     wa_share_req_hint: "پنهنجي درخواست ڳوٺ جي واٽس ايپ گروپن ۾ شيئر ڪريو ته جيئن وڌيڪ مالڪ ڏسن.",
@@ -5294,6 +5386,29 @@ const T = {
     ad_fuel_auto_on: "خودڪار روزاني تيل اگهه ٻيهر چالو آهن۔"
   },
   ps: {
+    kc_title: "د بزګر ګټې او کرایې حساب کوونکی",
+    kc_sub: "د مستقیم پلور ګټه یا د ماشین د میاشتني کرایې عاید وګورئ.",
+    kc_mode_crop: "د فصل ګټه",
+    kc_mode_rental: "د ماشین کرایه",
+    kc_crop: "فصل",
+    kc_weight: "وزن (من)",
+    kc_rate_maund: "په یو من نرخ (روپۍ)",
+    kc_hours_day: "ورځني ساعتونه",
+    kc_rate_hour: "په ساعت نرخ (روپۍ)",
+    kc_days_month: "په میاشت کې ورځې",
+    kc_calc: "حساب وکړئ",
+    kc_calculating: "حساب کېږي...",
+    kc_total_crop: "د مستقیم پلور ټوله پیسه",
+    kc_via_mm: "د دلال له لارې (له 18٪ کټ وروسته)",
+    kc_saved: "ستاسو اضافي سپما",
+    kc_total_rental: "اټکلي میاشتنی عاید",
+    kc_daily: "ورځنی",
+    kc_hours_total: "ټول ساعتونه",
+    kc_broker_saved: "د دلال کټ چې وژغورل شو (18٪)",
+    kc_src_py: "د پاک ایګري شېئر په Python سرور مستقیم حساب",
+    kc_src_local: "آفلاین اټکل، ستاسو په ټیلیفون حساب",
+    kc_err_input: "په هر خانه کې له صفر لوی عدد ولیکئ (په ورځ تر 24 ساعتونو، په میاشت کې 31 ورځې).",
+    kc_note: "یوازې اټکل دی. د منډۍ اصلي نرخونه، ساعتونه او لګښتونه بدلېدای شي.",
     ad_ledger: "د بکینګونو کتاب",
     tr2_t: "له بزګر نه مالک او پېرودونکي ته مستقیمه معامله",
     tr2_s: "هیڅ منځګړی نشته: له مالکانو او پېرودونکو سره مستقیم خبرې وکړئ",
@@ -6194,6 +6309,29 @@ const T = {
     ad_fuel_auto_on: "خودکار ورځني نرخونه بیا فعال شول."
   },
   bal: {
+    kc_title: "بزگرءِ نپ ءُ کرایہءِ کیلکولیٹر",
+    kc_sub: "سرراستیں بہاءءِ نپ یا مشینءِ ماہیگیں کرایہءِ آمدن بچارات.",
+    kc_mode_crop: "کِشتءِ نپ",
+    kc_mode_rental: "مشینءِ کرایہ",
+    kc_crop: "کِشت",
+    kc_weight: "وزن (من)",
+    kc_rate_maund: "پہ یک منءَ نرخ (کلدار)",
+    kc_hours_day: "روچیگیں گھنٹہ",
+    kc_rate_hour: "پہ گھنٹہءَ نرخ (کلدار)",
+    kc_days_month: "ماہءِ روچ",
+    kc_calc: "حساب کن",
+    kc_calculating: "حساب بوگء اِنت...",
+    kc_total_crop: "سرراستیں بہاءءِ سرجمیں زر",
+    kc_via_mm: "دلالءِ راہءَ (18٪ کٹگءَ رند)",
+    kc_saved: "شمئے گیشیں بچت",
+    kc_total_rental: "اندازگیں ماہیگیں آمدن",
+    kc_daily: "روچیگ",
+    kc_hours_total: "سرجمیں گھنٹہ",
+    kc_broker_saved: "دلالءِ کٹ کہ بچت (18٪)",
+    kc_src_py: "پاک ایگری شیئرءِ Python سرورءَ سرراست حساب",
+    kc_src_local: "آف لائن انداز، شمئے پونءَ حساب",
+    kc_err_input: "ہر خانگءَ چہ صفرءَ مزنیں عدد بنویس (روچءَ گیشتر 24 گھنٹہ، ماہءَ 31 روچ).",
+    kc_note: "بس اندازے. منڈیءِ اصلیں نرخ، گھنٹہ ءُ خرچ بدل بوت کن انت.",
     ad_ledger: "بکنگانی کتاب",
     tr2_t: "بزگرءَ چہ واہند و گرّوکءَ تان راستیں ڈیل",
     tr2_s: "هچ میانجی نیست: واہند و گرّوکانی گوں راست گپ بجن",
@@ -9878,6 +10016,134 @@ function RangeField({ id, label, value, set, min, max, unit }) {
 }
 
 const EST_DEFAULT_RATE = 2500;
+/* ------------------------------------------------------------------ */
+/* Kisan Munafa & Rental Calculator. Calls the Python serverless       */
+/* function /api/python_helper; if it is unreachable (offline, plain   */
+/* `vite dev` without `vercel dev`) the same maths runs locally.        */
+/* ------------------------------------------------------------------ */
+const KC_MIDDLEMAN = 0.18;
+const KC_LIMITS = { weight_maunds: 1000000, rate_per_maund: 1000000, hours_per_day: 24, rate_per_hour: 1000000, days_per_month: 31 };
+const kcNum = (v, max) => { const n = Number(String(v).replace(/,/g, "").trim()); return Number.isFinite(n) && n > 0 && n <= max ? n : null; };
+const kcLocal = (mode, d) => {
+  const amt = (n) => "PKR " + Math.round(n).toLocaleString("en-US");
+  if (mode === "crop") {
+    const gross = d.weight_maunds * d.rate_per_maund, cut = gross * KC_MIDDLEMAN;
+    return { status: "ok", mode, engine: "local", estimated_total: Math.round(gross), via_middleman: Math.round(gross - cut), middleman_savings: Math.round(cut),
+      tip_en: `Selling ${d.weight_maunds} maunds of ${d.crop} directly to the buyer keeps about ${amt(cut)} in your pocket that a middleman chain would usually take.`,
+      tip_ur: `${d.weight_maunds} من ${d.crop} براہ راست خریدار کو بیچنے سے تقریباً ${amt(cut)} آپ کی جیب میں رہتے ہیں جو عام طور پر آڑھتی رکھ لیتا ہے۔` };
+  }
+  const daily = d.hours_per_day * d.rate_per_hour, monthly = daily * d.days_per_month;
+  return { status: "ok", mode, engine: "local", estimated_total: Math.round(monthly), daily_total: Math.round(daily), total_hours: Math.round(d.hours_per_day * d.days_per_month), middleman_savings: Math.round(monthly * KC_MIDDLEMAN),
+    tip_en: `${d.hours_per_day} hours a day for ${d.days_per_month} days can earn about ${amt(monthly)} a month. Renting directly to farmers means no broker cut.`,
+    tip_ur: `روزانہ ${d.hours_per_day} گھنٹے، ${d.days_per_month} دن کام سے ماہانہ تقریباً ${amt(monthly)} کمائی ہو سکتی ہے۔ کسانوں کو براہ راست کرایہ پر دینے سے کوئی دلال کمیشن نہیں۔` };
+};
+async function kcCompute(mode, d) {
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
+  try {
+    const res = await fetch("/api/python_helper", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode, ...d }), signal: ctrl ? ctrl.signal : undefined });
+    const type = res.headers.get("content-type") || "";
+    if (res.ok && type.includes("application/json")) {
+      const j = await res.json();
+      if (j && j.status === "ok" && j.engine === "python" && Number.isFinite(j.estimated_total)) return j;
+    }
+  } catch (e) { /* offline or no Python runtime: fall through to the local maths */ }
+  finally { if (timer) clearTimeout(timer); }
+  return kcLocal(mode, d);
+}
+
+function KisanCalcCard({ t, lang, initialMode = "crop", collapsible = false }) {
+  const [mode, setMode] = useState(initialMode);
+  const [crop, setCrop] = useState("wheat");
+  const [v, setV] = useState({ weight_maunds: "100", rate_per_maund: "3900", hours_per_day: "8", rate_per_hour: "2500", days_per_month: "20" });
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  const [out, setOut] = useState(null);
+  const set = (k) => (e) => { setV((p) => ({ ...p, [k]: e.target.value })); setErr(false); };
+  const fields = mode === "crop" ? [["weight_maunds", "kc_weight"], ["rate_per_maund", "kc_rate_maund"]] : [["hours_per_day", "kc_hours_day"], ["rate_per_hour", "kc_rate_hour"], ["days_per_month", "kc_days_month"]];
+  const run = async (e) => {
+    e.preventDefault();
+    const d = {};
+    for (const [k] of fields) { const n = kcNum(v[k], KC_LIMITS[k]); if (n === null) { setErr(true); setOut(null); return; } d[k] = n; }
+    if (mode === "crop") d.crop = lang === "en" ? t("crop_" + crop) : ((T.ur && T.ur["crop_" + crop]) || t("crop_" + crop));
+    setBusy(true); setErr(false);
+    try { setOut(await kcCompute(mode, d)); } finally { setBusy(false); }
+  };
+  const switchMode = (m) => { setMode(m); setOut(null); setErr(false); };
+  const tip = out ? (lang === "en" ? out.tip_en : out.tip_ur) : "";
+  const body = (
+    <div className="mt-3 space-y-4">
+      <div role="group" aria-label={t("kc_title")} className="grid grid-cols-2 gap-2 rounded-xl bg-ivory p-1 ring-1 ring-soil/10">
+        {[["crop", "kc_mode_crop"], ["rental", "kc_mode_rental"]].map(([m, k]) => (
+          <button key={m} type="button" onClick={() => switchMode(m)} aria-pressed={mode === m}
+            className={`min-h-[44px] rounded-lg px-2 text-sm font-bold rtl:leading-[2] ${mode === m ? "bg-forest text-ivory shadow" : "text-forest hover:bg-forest/5"}`}>{t(k)}</button>
+        ))}
+      </div>
+      <form onSubmit={run} className="grid gap-3 sm:grid-cols-2" noValidate>
+        {mode === "crop" && (
+          <Field label={t("kc_crop")} htmlFor="kc-crop">
+            <select id="kc-crop" value={crop} onChange={(e) => { setCrop(e.target.value); setOut(null); }} className={inputCls}>
+              {ALL_CROP_KEYS.map((c) => <option key={c} value={c}>{t("crop_" + c)}</option>)}
+            </select>
+          </Field>
+        )}
+        {fields.map(([k, label]) => (
+          <Field key={k} label={t(label)} htmlFor={"kc-" + k}>
+            <input id={"kc-" + k} type="number" inputMode="decimal" min="0" step="any" dir="ltr" value={v[k]} onChange={set(k)} className={inputCls} aria-invalid={err && kcNum(v[k], KC_LIMITS[k]) === null} />
+          </Field>
+        ))}
+        <div className="sm:col-span-2">
+          {err && <p role="alert" className="mb-2 text-xs font-medium text-red-700 rtl:leading-[2]">{t("kc_err_input")}</p>}
+          <button type="submit" disabled={busy} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 text-sm font-bold text-ivory hover:bg-forest/90 disabled:opacity-60 rtl:leading-[2]">
+            <Calculator className="h-4 w-4" aria-hidden="true" />{busy ? t("kc_calculating") : t("kc_calc")}
+          </button>
+        </div>
+      </form>
+      {out && (
+        <div className="rounded-2xl bg-forest p-4 text-ivory" aria-live="polite">
+          <p className="text-sm text-ivory/80 rtl:leading-[2]">{t(mode === "crop" ? "kc_total_crop" : "kc_total_rental")}</p>
+          <p className="mt-1 font-display text-3xl font-extrabold text-gold" dir="ltr">{pkr(out.estimated_total)}</p>
+          <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+            {(mode === "crop"
+              ? [["kc_via_mm", pkr(out.via_middleman)], ["kc_saved", pkr(out.middleman_savings)]]
+              : [["kc_daily", pkr(out.daily_total)], ["kc_hours_total", String(out.total_hours) + " h"], ["kc_broker_saved", pkr(out.middleman_savings)]]
+            ).map(([k, val]) => (
+              <div key={k} className="rounded-xl bg-ivory/10 px-3 py-2">
+                <dt className="text-xs text-ivory/80 rtl:leading-[2]">{t(k)}</dt>
+                <dd className="font-bold text-ivory" dir="ltr">{val}</dd>
+              </div>
+            ))}
+          </dl>
+          {tip && <p className={`mt-3 text-sm text-ivory ${lang === "en" ? "" : "font-urdu leading-[2]"}`} dir={lang === "en" ? "ltr" : "rtl"} lang={lang === "en" ? "en" : "ur"}>{tip}</p>}
+          <p className="mt-3 flex items-center gap-1.5 text-[11px] text-ivory/70 rtl:leading-[2]">
+            {out.engine === "python" ? <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> : <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+            {t(out.engine === "python" ? "kc_src_py" : "kc_src_local")}
+          </p>
+        </div>
+      )}
+      <p className="flex items-start gap-2 text-xs text-soil/80 rtl:leading-[2]"><Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{t("kc_note")}</p>
+    </div>
+  );
+  const head = (
+    <span className="flex items-center gap-2 font-bold text-forest rtl:leading-[2]"><Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />{t("kc_title")}</span>
+  );
+  if (collapsible) {
+    return (
+      <details className="mb-6 rounded-2xl border border-soil/10 bg-white p-4 shadow-sm">
+        <summary className="flex min-h-[44px] cursor-pointer list-none flex-col justify-center gap-0.5">{head}<span className="text-xs text-soil/80 rtl:leading-[2]">{t("kc_sub")}</span></summary>
+        {body}
+      </details>
+    );
+  }
+  return (
+    <div className="rounded-2xl border border-soil/10 bg-white p-5 shadow-sm">
+      <h3>{head}</h3>
+      <p className="mt-1 text-sm text-soil/80 rtl:leading-[2]">{t("kc_sub")}</p>
+      {body}
+    </div>
+  );
+}
+
 function EarningsEstimator({ t, listings, bookings }) {
   const [machineId, setMachineId] = useState(listings[0] ? listings[0].id : "");
   const [hoursDay, setHoursDay] = useState(8);
@@ -10218,6 +10484,7 @@ function OwnerPortal({ onSignIn = () => {}, wallet = null, walletTopups = [], wa
           <EarningsEstimator t={t} listings={listings} bookings={bookings} />
         </div>
       )}
+      {sub === "earnings" && <div className="mt-5"><KisanCalcCard t={t} lang={lang} initialMode="rental" /></div>}
     </section>
   );
 }
@@ -14133,6 +14400,7 @@ function AgriMandi({ notifyFounder = () => {}, walletBal = 0, onLowWallet = () =
       </div>
 
       {view === "buy" ? <CropBuyerMarket t={t} lang={lang} session={session} requireAuth={requireAuth} posts={mandiPosts} offers={offers} toast={toast} /> : (<>
+      <KisanCalcCard t={t} lang={lang} initialMode="crop" collapsible />
       <div className="mb-6">
         <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
           <h3 className="font-display text-lg font-extrabold text-forest rtl:leading-[2]">{t("am_tiles_t2")}</h3>
