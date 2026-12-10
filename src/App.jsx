@@ -8187,31 +8187,30 @@ function Header({ t, lang, setLang, tab, setTab, pendingCount, activeCount, tabs
     <>
     <header className="sticky top-0 z-40 w-full max-w-full border-b border-forest/10 bg-white/95 shadow-[0_1px_0_rgba(20,90,50,0.04)] backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-4 py-2.5 sm:gap-3 sm:px-6">
-        <button onClick={() => setTab("marketplace")} className="flex min-w-0 items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="PakAgriShare home">
+        <button onClick={() => setTab("marketplace")} className="flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="PakAgriShare home">
           <Logo className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
           <span className="min-w-0 text-start">
             <span className="block whitespace-nowrap font-display text-base font-extrabold leading-none tracking-tight text-forest min-[400px]:text-lg sm:text-xl rtl:leading-[1.6]"><BrandName lang={lang} /></span>
-            <span className="hidden truncate text-xs font-medium text-soil/80 md:block">{t("tagline")}</span>
+            <span className="hidden max-w-[12rem] truncate text-xs font-medium text-soil/80 lg:block">{t("tagline")}</span>
           </span>
         </button>
         <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {onList && (
-            <button type="button" onClick={onList} data-cta="list-earn"
-              className="hidden min-h-[44px] items-center gap-1.5 rounded-full bg-[#F59E0B] px-3 text-sm font-extrabold text-[#1E293B] shadow-sm ring-1 ring-[#D97706] transition hover:-translate-y-0.5 hover:bg-[#FBBF24] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest min-[440px]:inline-flex">
-              <HandCoins className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="whitespace-nowrap rtl:leading-[2] xl:hidden">{t("nav_list_earn_s")}</span>
-              <span className="hidden whitespace-nowrap rtl:leading-[2] xl:inline">{t("nav_list_earn")}</span>
-            </button>
-          )}
           {onTour && (
-            <button type="button" onClick={onTour} className="hidden min-h-[44px] items-center gap-1.5 rounded-full md:inline-flex border border-forest/15 bg-white/80 px-2.5 py-2 text-sm font-bold text-forest shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:px-3" aria-label={t("tour_btn")}>
-              <Compass className="h-4 w-4" aria-hidden="true" /><span className="hidden text-xs xl:inline xl:text-sm">{t("tour_btn")}</span>
+            <button type="button" onClick={onTour} className="hidden min-h-[44px] items-center gap-1.5 rounded-full border border-forest/15 bg-white/80 px-3 py-2 text-sm font-bold text-forest shadow-sm transition hover:-translate-y-0.5 hover:shadow-md xl:inline-flex" aria-label={t("tour_btn")} title={t("tour_btn")}>
+              <Compass className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
-          <LangToggle t={t} lang={lang} setLang={setLang} />
-          <div className="hidden md:block"><PrefsPill t={t} lang={lang} setLang={setLang} country={country} setCountry={setCountry} /></div>
+          <span className="hidden lg:contents"><LangToggle t={t} lang={lang} setLang={setLang} /></span>
+          <div className="hidden xl:block"><PrefsPill t={t} lang={lang} setLang={setLang} country={country} setCountry={setCountry} /></div>
+          {onList && (
+            <button type="button" onClick={onList} data-cta="list-earn" title={t("nav_list_earn")}
+              className="hidden min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[#F59E0B] px-3 text-sm font-extrabold text-[#1E293B] shadow-sm ring-1 ring-[#D97706] transition hover:-translate-y-0.5 hover:bg-[#FBBF24] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest md:inline-flex">
+              <HandCoins className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="whitespace-nowrap rtl:leading-[2]">{t("nav_list_earn_s")}</span>
+            </button>
+          )}
           <button onClick={onActivity} className="relative inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-forest/15 bg-white/80 px-2.5 py-2 text-sm font-bold text-forest sm:px-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md" aria-label={t("act_title")}>
-            <Activity className="h-4 w-4" aria-hidden="true" /><span className="hidden text-xs sm:inline sm:text-sm">{t("nav_activity")}</span>
+            <Activity className="h-4 w-4" aria-hidden="true" /><span className="sr-only">{t("nav_activity")}</span>
             {activityCount > 0 && <span className="absolute -end-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gold px-1 text-[11px] font-bold text-soil ring-2 ring-ivory">{activityCount}</span>}
           </button>
           {account}
@@ -8236,15 +8235,15 @@ function Header({ t, lang, setLang, tab, setTab, pendingCount, activeCount, tabs
       </nav>
     </header>
     {/* phones: country & language scroll away with the page so the sticky bar stays one compact row */}
-    <div className="flex w-full items-center justify-between gap-1.5 border-b border-forest/5 bg-white/80 px-4 py-2 md:hidden" title={t("fx_note")}>
-      <label className="flex min-h-[44px] min-w-0 flex-1 items-center gap-1 rounded-full border border-forest/15 bg-white/80 px-2.5 shadow-sm">
+    <div className="flex w-full items-center justify-between gap-1.5 border-b border-forest/5 bg-white/80 px-4 py-2 sm:px-6 xl:hidden" title={t("fx_note")}>
+      <label className="flex min-h-[44px] min-w-0 flex-1 items-center gap-1 rounded-full border border-forest/15 bg-white/80 px-2.5 shadow-sm md:max-w-[15rem]">
         <Globe className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
         <span className="sr-only">{t("country")}</span>
         <select id="country-m" value={country} onChange={(e) => setCountry(e.target.value)} className="w-full min-w-0 cursor-pointer truncate bg-transparent text-xs font-semibold text-forest focus:outline-none">
           {COUNTRY_IDS.map((cc) => <option key={cc} value={cc}>{t("country_" + cc)}</option>)}
         </select>
       </label>
-      <label className="flex min-h-[44px] min-w-0 flex-[1.3] items-center gap-1 rounded-full border border-forest/15 bg-white/80 px-2.5 shadow-sm">
+      <label className="flex min-h-[44px] min-w-0 flex-[1.3] items-center gap-1 rounded-full border border-forest/15 bg-white/80 px-2.5 shadow-sm md:max-w-[17rem]">
         <Languages className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
         <span className="sr-only">Language</span>
         <select id="lang-m" value={lang} onChange={(e) => setLang(e.target.value)} className="w-full min-w-0 cursor-pointer truncate bg-transparent text-xs font-semibold text-forest focus:outline-none">
@@ -8310,9 +8309,9 @@ function BottomNav({ t, tab, setTab, tabs, activeCount, pendingCount, onActivity
 const heroIntent = { mandi: null };
 const HERO_TABS = [
   { k: "machine", icon: Tractor, label: "h2_tab_machine", btn: "h2_btn_machine", color: "#14532D", dot: "#4ADE80" },
-  { k: "land", icon: Sprout, label: "h2_tab_land", btn: "h2_btn_land", color: "#0F766E", dot: "#2DD4BF" },
+  { k: "land", icon: Sprout, label: "h2_tab_land", btn: "h2_btn_land", color: "#15803D", dot: "#4ADE80" },
   { k: "crop", icon: Wheat, label: "h2_tab_crop", btn: "h2_btn_crop", color: "#B45309", dot: "#FBBF24" },
-  { k: "boli", icon: Radar, label: "h2_tab_boli", btn: "h2_btn_boli", color: "#BE123C", dot: "#FB7185" },
+  { k: "boli", icon: Radar, label: "h2_tab_boli", btn: "h2_btn_boli", color: "#DC2626", dot: "#F87171" },
 ];
 const heroSelCls = "w-full min-w-0 cursor-pointer truncate bg-transparent text-sm font-bold text-soil focus:outline-none rtl:leading-[2]";
 function HeroField({ id, label, children }) {
@@ -8430,14 +8429,14 @@ function Hero({ t, lang, country = "PK", userLoc, setUserLoc, setFilters, onFind
 
 // "All PakAgriShare services": colour-coded by role and value, right under the hero on Home
 const HUB_TILES = [
-  { key: "marketplace", icon: Tractor, badge: "bg-[#15803D] text-white", hover: "hover:ring-[#15803D]" },
-  { key: "live-request", icon: Radar, badge: "bg-[#BE123C] text-white", hover: "hover:ring-[#BE123C]", tag: "hub_tag_boli", tagCls: "bg-[#BE123C]/10 text-[#BE123C] ring-[#BE123C]/30" },
-  { key: "land", icon: Sprout, badge: "bg-[#0369A1] text-white", hover: "hover:ring-[#0369A1]" },
-  { key: "agri-mandi", icon: Wheat, badge: "bg-[#D97706] text-white", hover: "hover:ring-[#D97706]" },
+  { key: "marketplace", icon: Tractor, badge: "bg-[#15803D]/10 text-[#15803D] ring-1 ring-[#15803D]/20", hover: "hover:ring-[#15803D]" },
+  { key: "live-request", icon: Radar, badge: "bg-[#DC2626]/10 text-[#DC2626] ring-1 ring-[#DC2626]/20", hover: "hover:ring-[#DC2626]", tag: "hub_tag_boli", tagCls: "bg-[#DC2626]/10 text-[#B91C1C] ring-[#DC2626]/30" },
+  { key: "land", icon: Sprout, badge: "bg-[#15803D]/10 text-[#15803D] ring-1 ring-[#15803D]/20", hover: "hover:ring-[#15803D]" },
+  { key: "agri-mandi", icon: Wheat, badge: "bg-[#F59E0B]/15 text-[#B45309] ring-1 ring-[#F59E0B]/40", hover: "hover:ring-[#D97706]" },
   { key: "owner-portal", icon: HandCoins, dark: true, badge: "bg-[#F59E0B] text-[#1E293B]", hover: "hover:ring-[#F59E0B]", tag: "hub_tag_earn", tagCls: "bg-[#F59E0B] text-[#1E293B] ring-[#F59E0B]" },
-  { key: "bookings", icon: ClipboardList, badge: "bg-[#15803D] text-white", hover: "hover:ring-[#15803D]" },
-  { key: "agri-agent", icon: Smartphone, badge: "bg-[#4338CA] text-white", hover: "hover:ring-[#4338CA]" },
-  { key: "govt", icon: ShieldCheck, badge: "bg-slate-400 text-white", hover: "hover:ring-slate-400", soon: true },
+  { key: "bookings", icon: ClipboardList, badge: "bg-[#15803D]/10 text-[#15803D] ring-1 ring-[#15803D]/20", hover: "hover:ring-[#15803D]" },
+  { key: "agri-agent", icon: Smartphone, badge: "bg-[#15803D]/10 text-[#15803D] ring-1 ring-[#15803D]/20", hover: "hover:ring-[#15803D]" },
+  { key: "govt", icon: ShieldCheck, badge: "bg-slate-100 text-slate-500 ring-1 ring-slate-200", hover: "hover:ring-slate-300", soon: true },
 ];
 function ServicesHub({ t, setTab, onFind = () => {} }) {
   return (
@@ -8452,7 +8451,7 @@ function ServicesHub({ t, setTab, onFind = () => {} }) {
             <button type="button" onClick={() => (key === "marketplace" ? onFind() : setTab(key))} data-tour={"hub-" + key}
               className={`group flex h-full min-h-[76px] w-full flex-col gap-2 rounded-2xl p-3 text-start shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:ring-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest active:scale-[0.98] ${hover} ${dark ? "bg-[#1E293B] ring-2 ring-[#F59E0B]/70" : soon ? "bg-slate-50 ring-1 ring-soil/10" : "bg-white ring-1 ring-soil/10"}`}>
               <span className="flex w-full items-start justify-between gap-2">
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm ${badge}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${badge}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
                 {soon
                   ? <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold leading-tight text-slate-600 rtl:leading-[1.8]">{t("soon")}</span>
                   : tag
