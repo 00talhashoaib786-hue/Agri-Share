@@ -16362,9 +16362,26 @@ function useCollectionSync(key, items, setItems, authUid, report, queries) {
   const name = COL[key];
   const readOnly = PUBLIC_READ_SYNC.has(key) && !authUid;
 
+  const pushLog = useRef(new Map()); // id -> recent push times: a runaway loop must never hammer Firestore
   const push = (it) => {
     if (readOnly) return;
     const id = docKey(it.id);
+    const now = Date.now();
+    const recent = (pushLog.current.get(id) || []).filter((ts) => now - ts < 10000);
+    if (recent.length >= 5) {
+      if (recent.length === 5) {
+        console.warn(`[PakAgriShare] ${name}/${id}: more than 5 writes in 10 s, holding further writes`);
+        // send the latest version once the window has passed, so a real last edit is never lost
+        setTimeout(() => {
+          pushLog.current.delete(id);
+          const latest = itemsRef.current.find((x) => docKey(x.id) === id);
+          if (latest && (!synced.current || synced.current.get(id) !== stableJson(latest))) push(latest);
+        }, 10000);
+      }
+      recent.push(now); pushLog.current.set(id, recent);
+      return;
+    }
+    recent.push(now); pushLog.current.set(id, recent);
     const json = stableJson(it);
     if (synced.current) synced.current.set(id, json);
     writeDoc(name, id, it).catch((e) => {

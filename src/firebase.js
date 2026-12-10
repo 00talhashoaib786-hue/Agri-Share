@@ -173,17 +173,21 @@ export function watchCollection(name, onData, onError, queries) {
         handle(name)
       );
     }
-    const parts = queries.map(() => null), cached = queries.map(() => true);
+    const parts = queries.map(() => null), cached = queries.map(() => true), stamp = queries.map(() => 0);
+    let tick = 0;
     const emit = () => {
       if (parts.some((x) => x === null)) return; // wait until every query has answered once
+      // a document can match several queries (an owner's own approved listing); the query that answered most
+      // recently has the freshest copy, so it wins. (A fixed order let a stale copy overwrite a fresh one, which
+      // made the app see its own write "undone", write again, and loop.)
       const byId = new Map();
-      parts.forEach((list) => list.forEach((d) => byId.set(d.id, d)));
+      parts.map((list, i) => [list, stamp[i]]).sort((x, y) => x[1] - y[1]).forEach(([list]) => list.forEach((d) => byId.set(d.id, d)));
       onData([...byId.values()], { fromCache: cached.some(Boolean) });
     };
     const unsubs = queries.map(([field, op, value], i) => onSnapshot(
       query(collection(db, name), where(field, op, value)),
       { includeMetadataChanges: true },
-      (snap) => { parts[i] = snap.docs.map((d) => ({ ...d.data(), id: d.id })); cached[i] = snap.metadata.fromCache; emit(); },
+      (snap) => { parts[i] = snap.docs.map((d) => ({ ...d.data(), id: d.id })); cached[i] = snap.metadata.fromCache; stamp[i] = ++tick; emit(); },
       handle(`${name} where ${field} ${op} ${value}`)
     ));
     return () => unsubs.forEach((u) => { try { u(); } catch (e) { /* ignore */ } });
