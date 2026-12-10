@@ -10,7 +10,7 @@
   GET  /api/gemini  -> { ok: true, configured: boolean, model }   (health check, no Gemini call)
   POST /api/gemini  { system, contents, voice, json } -> { ok: true, text, model } or { ok: false, error, busy }
     Model chain: GEMINI_MODEL (default gemini-2.5-flash-lite) -> gemini-2.5-flash -> gemini-3.5-flash-lite -> gemini-flash-latest (4 s per attempt).
-    Every request is the minimal standard payload: systemInstruction + contents + { maxOutputTokens: 800, temperature: 0.4 }.
+    Every request: systemInstruction + contents + { maxOutputTokens: 250, temperature: 0.4 } (+ thinkingBudget 0 on 2.5 models); 8 s overall deadline.
     on 503 / 429 / 404 from Google. busy: true means every model was temporarily unavailable.
     contents may include one voice clip: { inlineData: { mimeType: "audio/wav", data: "<base64>" } }
     json: true returns structured JSON text: { "heard": "...", "reply": "..." }
@@ -19,8 +19,10 @@ const MAX_TURNS = 24;
 const MAX_CHARS = 60000;            // text in the conversation
 const MAX_AUDIO_B64 = 1_400_000;    // the app sends at most ~15 s of 16 kHz mono WAV (~640 KB base64); generous headroom
 const AUDIO_TYPES = /^audio\/(wav|x-wav|wave|mp3|mpeg|aiff|aac|ogg|flac|webm|mp4|m4a|x-m4a)$/;
-const DEADLINE_MS = 20000;          // whole request, all models included (vercel.json allows 30 s)
+const DEADLINE_MS = 8000;           // whole request, all models included: answer well inside the 10 s gateway limit
 const PER_MODEL_MS = 4000;          // per attempt; a slow or busy model fails over instead of eating the whole budget
+const MAX_OUTPUT_TOKENS = 250;      // short answers come back in 2 to 3 s (Urdu script costs more tokens per word)
+const URDU_SCRIPT = /[\u0600-\u06FF]/;
 // Tried in order after GEMINI_MODEL when Google answers 503 (busy), 429 (rate limit), 404 (retired model) or is slow.
 // Override without a redeploy of code: GEMINI_FALLBACK_MODELS="model-a,model-b" in Vercel.
 // fastest first so replies come back well inside the gateway timeout: 2.5 Flash-Lite, then 2.5 Flash,
@@ -105,6 +107,8 @@ async function handle(req, res) {
     let r = await callGemini(key, m, opts, isLast ? remaining : Math.min(PER_MODEL_MS, remaining));
     // a thinking model used the whole token budget on thoughts (empty reply): one quick retry with thinking off
     if (r.emptyMaxTokens) r = await callGemini(key, m, opts, Math.min(PER_MODEL_MS, DEADLINE_MS - (Date.now() - startedAt)), true);
+    // a model that refuses thinkingConfig (400): retry once with the plain payload
+    else if (r.status === 400 && /^gemini-2\.5-flash$/.test(m)) r = await callGemini(key, m, opts, Math.min(PER_MODEL_MS, DEADLINE_MS - (Date.now() - startedAt)), false, true);
     if (r.ok) return res.status(200).json({ ok: true, text: r.text, model: m, ...(tried.length ? { fallbackFrom: tried } : {}) });
     tried.push(`${m}: ${r.status}`);
     last = r;
@@ -117,19 +121,26 @@ async function handle(req, res) {
 
 // One clean standard payload for every model: no thinkingConfig / responseSchema (they caused 400s and slow 504s).
 // For voice turns the JSON shape {heard, reply} is requested in the system instruction instead.
-function buildRequest(model, { system, contents }, recovery) {
-  const body = { contents, generationConfig: { maxOutputTokens: 800, temperature: 0.4 } };
+function buildRequest(model, { system, contents }, recovery, plain = false) {
+  const genCfg = { maxOutputTokens: MAX_OUTPUT_TOKENS, temperature: 0.4 };
+  // 2.5 models accept thinkingBudget; 0 skips the slow "thinking" pass (flash-lite already skips it, flash does not)
+  if (!plain && /^gemini-2\.5-flash$/.test(model)) genCfg.thinkingConfig = { thinkingBudget: 0 };
+  const body = { contents, generationConfig: genCfg };
   // always end on a full sentence: short, complete answers instead of long ones cut off mid-sentence
-  const brevity = "\n\nReply style: answer in 2 to 3 short, complete sentences (a short numbered list only when steps are asked for). Always finish your last sentence. Never stop mid-sentence.";
+  let brevity = "\n\nReply style: answer in 2 to 3 short, complete sentences (a short numbered list only when steps are asked for). Always finish your last sentence. Never stop mid-sentence.";
+  // the farmer wrote in Urdu script: keep the reply short and in simple Urdu
+  const lastUser = [...contents].reverse().find((c) => c.role === "user");
+  const lastText = lastUser ? lastUser.parts.map((p) => p.text || "").join(" ") : "";
+  if (URDU_SCRIPT.test(lastText)) brevity += "\nThe farmer wrote in Urdu: reply in simple Urdu, at most 3 short sentences.";
   if (system) body.systemInstruction = { parts: [{ text: String(system) + brevity }] };
   // recovery only: a "thinking" model spent the whole budget thinking and returned no text
-  if (recovery) body.generationConfig = { maxOutputTokens: 800, temperature: 0.4, thinkingConfig: { thinkingBudget: 0 } };
+  if (recovery) body.generationConfig = { maxOutputTokens: MAX_OUTPUT_TOKENS, temperature: 0.4, thinkingConfig: { thinkingBudget: 0 } };
   return body;
 }
 
-async function callGemini(key, model, opts, timeoutMs, recovery = false) {
+async function callGemini(key, model, opts, timeoutMs, recovery = false, plain = false) {
   const minimal = !recovery;
-  const reqBody = buildRequest(model, opts, recovery);
+  const reqBody = buildRequest(model, opts, recovery, plain);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), Math.max(1000, timeoutMs));
   try {

@@ -376,7 +376,7 @@ SEED_LISTINGS.push(...INTL_SEEDS);
 // Sample listings are shown only in Demo mode; Live Public Mode shows real owner listings only
 const SEED_IDS = new Set(SEED_LISTINGS.map((l) => l.id));
 const isSeedListing = (l) => SEED_IDS.has(l.id) || !!l.demo;
-const PRIORITY_DISCOUNT_PCT = 10;
+// (removed: the 10% "priority discount" on a platform fee; PakAgriShare charges no platform fee)
 
 /* ------------------------------------------------------------------ */
 /* Translations: English, Urdu, Punjabi (Shahmukhi), Sindhi (preview)  */
@@ -941,8 +941,10 @@ const T = {
     zs_b_d: "Send the request to our Local Agri-Agent & Partner Rental Hub Network. Our ground team calls offline village tractor owners and confirms with you by SMS or call within 2 to 4 hours.",
     zs_b_btn: "Send to Agri-Agent team",
     zs_b_done: "Ticket {id}: an Agri-Agent will call you on {phone} within 2 to 4 hours.",
-    zs_c: "Notify me & earn a priority discount",
-    zs_c_d: "We save your request. The moment an owner registers in {district}, they see you as a waiting customer, and you get {pct}% off the platform fee on that booking.",
+    zs_c: "Notify me when an owner joins",
+    zs_c_d: "We save your request. The moment an owner registers in {district}, they see you as a waiting customer. Booking stays free: no platform fee, no commission.",
+    zs_c_d_any: "We save your request. The moment an owner registers near you, they see you as a waiting customer. Booking stays free: no platform fee, no commission.",
+    zs_c_done_any: "Saved ({id}). We will alert you as soon as an owner registers near you.",
     zs_c_btn: "Notify me",
     zs_c_done: "Saved ({id}). We will alert you as soon as an owner registers in {district}.",
     zs_phone: "Phone for the call-back",
@@ -2588,8 +2590,10 @@ const T = {
     zs_b_d: "اپنی درخواست ہمارے مقامی ایگری ایجنٹ اور پارٹنر رینٹل نیٹ ورک کو بھیجیں۔ ہماری ٹیم گاؤں کے ٹریکٹر مالکان سے بات کر کے 2 سے 4 گھنٹے میں SMS یا کال سے تصدیق کرے گی۔",
     zs_b_btn: "ایگری ایجنٹ ٹیم کو بھیجیں",
     zs_b_done: "ٹکٹ {id}: ایگری ایجنٹ 2 سے 4 گھنٹے میں {phone} پر کال کرے گا۔",
-    zs_c: "مجھے اطلاع دیں اور رعایت پائیں",
-    zs_c_d: "ہم آپ کی درخواست محفوظ کر لیں گے۔ جیسے ہی {district} میں کوئی مالک رجسٹر ہوگا، وہ آپ کو منتظر کسان کے طور پر دیکھے گا اور آپ کو اس بکنگ پر پلیٹ فارم فیس میں {pct}٪ رعایت ملے گی۔",
+    zs_c: "مالک آنے پر مجھے اطلاع دیں",
+    zs_c_d: "ہم آپ کی درخواست محفوظ کر لیں گے۔ جیسے ہی {district} میں کوئی مالک رجسٹر ہوگا، وہ آپ کو منتظر کسان کے طور پر دیکھے گا۔ بکنگ مفت ہے: کوئی پلیٹ فارم فیس یا کمیشن نہیں۔",
+    zs_c_d_any: "ہم آپ کی درخواست محفوظ کر لیں گے۔ جیسے ہی آپ کے قریب کوئی مالک رجسٹر ہوگا، وہ آپ کو منتظر کسان کے طور پر دیکھے گا۔ بکنگ مفت ہے: کوئی پلیٹ فارم فیس یا کمیشن نہیں۔",
+    zs_c_done_any: "محفوظ ہو گیا ({id})۔ آپ کے قریب مالک رجسٹر ہوتے ہی ہم آپ کو بتائیں گے۔",
     zs_c_btn: "مجھے اطلاع دیں",
     zs_c_done: "محفوظ ہو گیا ({id})۔ {district} میں مالک رجسٹر ہوتے ہی ہم آپ کو بتائیں گے۔",
     zs_phone: "کال بیک کے لیے فون نمبر",
@@ -3885,8 +3889,10 @@ const T = {
     zs_b_d: "اپنی درخواست ساڈے مقامی ایگری ایجنٹ تے پارٹنر رینٹل نیٹ ورک نوں گھلو۔ ساڈی ٹیم پنڈ دے ٹریکٹر مالکاں نال گل کر کے 2 توں 4 گھنٹیاں وچ SMS یا کال نال تصدیق کرے گی۔",
     zs_b_btn: "ایگری ایجنٹ ٹیم نوں گھلو",
     zs_b_done: "ٹکٹ {id}: ایگری ایجنٹ 2 توں 4 گھنٹیاں وچ {phone} تے کال کرے گا۔",
-    zs_c: "مینوں دسو تے رعایت لؤ",
-    zs_c_d: "اسیں تہاڈی درخواست سانبھ لواں گے۔ جیویں ای {district} وچ کوئی مالک رجسٹر ہووے گا، اوہ تہانوں اڈیکدے کسان وجوں ویکھے گا تے تہانوں اوس بکنگ تے پلیٹ فارم فیس وچ {pct}٪ رعایت ملے گی۔",
+    zs_c: "مالک آن تے مینوں دسو",
+    zs_c_d: "اسیں تہاڈی درخواست سانبھ لواں گے۔ جیویں ای {district} وچ کوئی مالک رجسٹر ہووے گا، اوہ تہانوں اڈیکدے کسان وجوں ویکھے گا۔ بکنگ مفت اے: کوئی پلیٹ فارم فیس یا کمیشن نئیں۔",
+    zs_c_d_any: "اسیں تہاڈی درخواست سانبھ لواں گے۔ جیویں ای تہاڈے نیڑے کوئی مالک رجسٹر ہووے گا، اوہ تہانوں اڈیکدے کسان وجوں ویکھے گا۔ بکنگ مفت اے: کوئی پلیٹ فارم فیس یا کمیشن نئیں۔",
+    zs_c_done_any: "محفوظ ہو گیا ({id})۔ تہاڈے نیڑے مالک رجسٹر ہوندیاں ای اسیں تہانوں دساں گے۔",
     zs_c_btn: "مینوں دسو",
     zs_c_done: "محفوظ ہو گیا ({id})۔ {district} وچ مالک رجسٹر ہوندیاں ای اسیں تہانوں دساں گے۔",
     zs_phone: "کال بیک لئی فون نمبر",
@@ -5085,8 +5091,10 @@ const T = {
     zs_b_d: "پنهنجي درخواست اسان جي مقامي ايگري ايجنٽ ۽ پارٽنر رينٽل نيٽ ورڪ کي موڪليو۔ اسان جي ٽيم ڳوٺ جي ٽريڪٽر مالڪن سان ڳالهائي 2 کان 4 ڪلاڪن ۾ SMS يا ڪال ذريعي تصديق ڪندي۔",
     zs_b_btn: "ايگري ايجنٽ ٽيم کي موڪليو",
     zs_b_done: "ٽڪيٽ {id}: ايگري ايجنٽ 2 کان 4 ڪلاڪن ۾ {phone} تي ڪال ڪندو۔",
-    zs_c: "مون کي ٻڌايو ۽ رعايت حاصل ڪريو",
-    zs_c_d: "اسان توهان جي درخواست محفوظ ڪنداسين۔ جيئن ئي {district} ۾ ڪو مالڪ رجسٽر ٿيندو، هو توهان کي انتظار ڪندڙ هاري طور ڏسندو ۽ توهان کي ان بڪنگ تي پليٽ فارم في ۾ {pct}٪ رعايت ملندي۔",
+    zs_c: "مالڪ اچڻ تي مون کي ٻڌايو",
+    zs_c_d: "اسان توهان جي درخواست محفوظ ڪنداسين۔ جيئن ئي {district} ۾ ڪو مالڪ رجسٽر ٿيندو، هو توهان کي انتظار ڪندڙ هاري طور ڏسندو۔ بڪنگ مفت آهي: ڪا پليٽ فارم في يا ڪميشن ناهي۔",
+    zs_c_d_any: "اسان توهان جي درخواست محفوظ ڪنداسين۔ جيئن ئي توهان جي ويجهو ڪو مالڪ رجسٽر ٿيندو، هو توهان کي انتظار ڪندڙ هاري طور ڏسندو۔ بڪنگ مفت آهي: ڪا پليٽ فارم في يا ڪميشن ناهي۔",
+    zs_c_done_any: "محفوظ ٿي ويو ({id})۔ توهان جي ويجهو مالڪ رجسٽر ٿيندي ئي اسان توهان کي ٻڌائينداسين۔",
     zs_c_btn: "مون کي ٻڌايو",
     zs_c_done: "محفوظ ٿي ويو ({id})۔ {district} ۾ مالڪ رجسٽر ٿيندي ئي اسان توهان کي ٻڌائينداسين۔",
     zs_phone: "ڪال بيڪ لاءِ فون نمبر",
@@ -7228,6 +7236,8 @@ Object.assign(T.ur, { sync_fail_t: "آن لائن محفوظ نہیں ہوا", s
 Object.assign(T.pa, { sync_fail_t: "آن لائن محفوظ نئیں ہویا", sync_fail: "ایہہ صرف ایس فون تے محفوظ ہویا اے۔ دوجے کسان حالے ایہنوں نئیں ویکھ سکدے۔ انٹرنیٹ تے سائن اِن ویکھ کے فیر کوشش کرو۔", sync_fail_denied: "سرور نے ایہہ محفوظ کرن توں انکار کیتا۔ فیر سائن اِن کر کے کوشش کرو۔ دوجے کسان حالے ایہنوں نئیں ویکھ سکدے۔" });
 Object.assign(T.sd, { sync_fail_t: "آن لائن محفوظ نه ٿيو", sync_fail: "اهو صرف هن فون تي محفوظ ٿيو آهي۔ ٻيا هاري اڃا اهو نٿا ڏسي سگهن۔ انٽرنيٽ ۽ سائن ان چيڪ ڪري ٻيهر ڪوشش ڪريو۔", sync_fail_denied: "سرور اهو محفوظ ڪرڻ کان انڪار ڪيو۔ ٻيهر سائن ان ڪري ڪوشش ڪريو۔ ٻيا هاري اڃا اهو نٿا ڏسي سگهن۔" });
 Object.assign(T.ps, { sync_fail_t: "آنلاین خوندي نه شو", sync_fail: "دا یوازې په دې تلیفون کې خوندي شو. نور بزګران یې لا نه شي لیدلی. انټرنیټ او ننوتل وګورئ او بیا هڅه وکړئ.", sync_fail_denied: "سرور دا خوندي کول رد کړل. بیا ننوځئ او هڅه وکړئ. نور بزګران یې لا نه شي لیدلی." });
+Object.assign(T.ps, { zs_c: "کله چې مالک راشي ما خبر کړئ", zs_c_btn: "ما خبر کړئ", zs_c_d: "ستاسو غوښتنه خوندي کوو. کله چې په {district} کې کوم مالک نوم لیکنه وکړي، تاسو به د انتظار کوونکي بزګر په توګه وویني. بکنګ وړیا دی: هیڅ پلیټ فارم فیس یا کمیشن نشته.", zs_c_d_any: "ستاسو غوښتنه خوندي کوو. کله چې ستاسو نږدې کوم مالک نوم لیکنه وکړي، تاسو به د انتظار کوونکي بزګر په توګه وویني. بکنګ وړیا دی: هیڅ پلیټ فارم فیس یا کمیشن نشته.", zs_c_done: "خوندي شو ({id}). کله چې په {district} کې مالک نوم لیکنه وکړي، تاسو به خبر کړو.", zs_c_done_any: "خوندي شو ({id}). کله چې ستاسو نږدې مالک نوم لیکنه وکړي، تاسو به خبر کړو." });
+Object.assign(T.bal, { zs_c: "واہند کہ بیائیت منا سہی کن", zs_c_btn: "منا سہی کن", zs_c_d: "ما شمئے درخواستءَ محفوظ کنیں۔ وہدے کہ {district} ءَ واہندے رجسٹر بیت، آ شمارا ودارگیں بزگرے ءِ وڑا گندیت۔ بکنگ مفت اِنت: هچ پلیٹ فارم فیس یا کمیشن نیست۔", zs_c_d_any: "ما شمئے درخواستءَ محفوظ کنیں۔ وہدے کہ شمئے نزیکءَ واہندے رجسٹر بیت، آ شمارا ودارگیں بزگرے ءِ وڑا گندیت۔ بکنگ مفت اِنت: هچ پلیٹ فارم فیس یا کمیشن نیست۔", zs_c_done: "محفوظ بوت ({id})۔ {district} ءَ واہند رجسٹر بئیگءَ گوں ما شمارا سہی کنیں۔", zs_c_done_any: "محفوظ بوت ({id})۔ شمئے نزیکءَ واہند رجسٹر بئیگءَ گوں ما شمارا سہی کنیں۔" });
 Object.assign(T.bal, { sync_fail_t: "آنلائن محفوظ نہ بوت", sync_fail: "اے بس ہمے فون ءَ محفوظ بوتگ۔ دگہ بزگر انگت اشیءَ گندت نہ کن انت۔ انٹرنیٹ ءُ سائن اِن ءَ بچار ءُ پدا جہد کن۔", sync_fail_denied: "سرور ءَ اے محفوظ کنگ نہ منت۔ پدا سائن اِن کن ءُ جہد کن۔ دگہ بزگر انگت اشیءَ گندت نہ کن انت۔" });
 
 const DISTRICT_NAMES = {
@@ -12380,7 +12390,7 @@ function ZeroSupplyFallback({ t, dn, lang = "en", session: sessionProp, requireA
     village: request.village || "", lat: request.loc ? request.loc.lat : null, lng: request.loc ? request.loc.lng : null,
     hours, date: request.date || addDaysISO(1), rate, rentType: request.rentType || "dry", requestId: request.id || null,
     renterName: session ? session.name : "", renterUid: session ? session.uid : null,
-    discountPct: type === "notify" ? PRIORITY_DISCOUNT_PCT : 0,
+    discountPct: 0, // booking is free: no platform fee, so no fee discount
   });
   // email / phone for the ticket live in demand_contacts/{demandId} (renter, assigned owner, founder)
   const saveDemandContact = (rec, phoneNo) => {
@@ -12397,7 +12407,7 @@ function ZeroSupplyFallback({ t, dn, lang = "en", session: sessionProp, requireA
       toast(t("zs_b_done").replace("{id}", r.id).replace("{phone}", phoneNo), { title: t("zs_b") });
     });
   };
-  const notify = () => requireAuth(() => { const r = record("notify"); saveDemand(r); saveDemandContact(r); setDoneC(r); toast(t("zs_c_done").replace("{id}", r.id).replace("{district}", dn(district)), { title: t("zs_c") }); });
+  const notify = () => requireAuth(() => { const r = record("notify"); saveDemand(r); saveDemandContact(r); setDoneC(r); toast(((district || place) ? t("zs_c_done").replace("{district}", district ? dn(district) : place) : t("zs_c_done_any")).replace("{id}", r.id), { title: t("zs_c") }); });
 
   return (
     <div className="space-y-3">
@@ -12449,11 +12459,11 @@ function ZeroSupplyFallback({ t, dn, lang = "en", session: sessionProp, requireA
           )}
         </ZsCard>
         <ZsCard letter="C" icon={Megaphone} title={t("zs_c")} tone="ring-leaf/40">
-          <p>{t("zs_c_d").replace("{district}", district ? dn(district) : place).replace("{pct}", PRIORITY_DISCOUNT_PCT)}</p>
+          <p>{(district || place) ? t("zs_c_d").replace("{district}", district ? dn(district) : place) : t("zs_c_d_any")}</p>
           {doneC ? (
-            <p className="mt-3 flex items-start gap-2 rounded-lg bg-leaf/15 p-2.5 text-xs font-semibold text-forest" role="status"><CircleCheck className="h-4 w-4 shrink-0" aria-hidden="true" />{t("zs_c_done").replace("{id}", doneC.id).replace("{district}", district ? dn(district) : place)}</p>
+            <p className="mt-3 flex items-start gap-2 rounded-lg bg-leaf/15 p-2.5 text-xs font-semibold text-forest" role="status"><CircleCheck className="h-4 w-4 shrink-0" aria-hidden="true" />{((district || place) ? t("zs_c_done").replace("{district}", district ? dn(district) : place) : t("zs_c_done_any")).replace("{id}", doneC.id)}</p>
           ) : (
-            <button type="button" onClick={notify} className="min-h-[44px] mt-3 inline-flex items-center justify-center gap-2 self-start rounded-xl bg-leafink px-4 py-2.5 text-sm font-bold text-white"><Percent className="h-4 w-4" aria-hidden="true" />{t("zs_c_btn")} · {PRIORITY_DISCOUNT_PCT}%</button>
+            <button type="button" onClick={notify} className="min-h-[44px] mt-3 inline-flex items-center justify-center gap-2 self-start rounded-xl bg-leafink px-4 py-2.5 text-sm font-bold text-white"><Megaphone className="h-4 w-4" aria-hidden="true" />{t("zs_c_btn")}</button>
           )}
         </ZsCard>
       </div>
@@ -16230,7 +16240,7 @@ const FOOTER_INFO = {
     title: "How It Works",
     body: [
       "Farmers search nearby machines or post a request with the hourly rate they want to pay.",
-      "Verified owners respond. You see the full cost before you agree: rent, transport, diesel and the platform fee.",
+      "Verified owners respond. You see the full cost before you agree: rent, transport and diesel. There is no platform fee.",
       "Confirm the booking and pay with EasyPaisa, JazzCash or cash through your Agri-Agent. Rate the owner after the job.",
       "Owners list machines from the Owner Portal. Listings go live immediately with clear Verified / Unverified badges and direct consultant support.",
     ],
@@ -16344,6 +16354,9 @@ function useCollectionSync(key, items, setItems, authUid, report, queries) {
   const queryKey = queries ? JSON.stringify(queries) : "all";
   const synced = useRef(null); // Map id -> json last seen in (or sent to) Firestore; null until the server answers
   const failed = useRef(new Set());
+  // ids this user removed while the listener was not live yet: deleted straight away, and never put back from the server
+  const pendingDeletes = useRef(new Set());
+  const lastItems = useRef(items);
   const itemsRef = useRef(items);
   itemsRef.current = items;
   const name = COL[key];
@@ -16393,7 +16406,9 @@ function useCollectionSync(key, items, setItems, authUid, report, queries) {
           next.push(it); toPush.push(it); // new on this device: upload
         } // else: deleted on another device, drop it here too
       });
-      list.forEach((d) => { if (!seen.has(docKey(d.id))) next.push(d); });
+      list.forEach((d) => { const id = docKey(d.id); if (!seen.has(id) && !pendingDeletes.current.has(id)) next.push(d); });
+      // a removal that the server has now confirmed no longer needs guarding
+      pendingDeletes.current.forEach((id) => { if (!remote.has(id)) pendingDeletes.current.delete(id); });
       const map = new Map();
       remote.forEach((d, id) => map.set(id, stableJson(d)));
       synced.current = map;
@@ -16415,7 +16430,23 @@ function useCollectionSync(key, items, setItems, authUid, report, queries) {
   // Send local changes (new, edited, deleted) to Firestore
   useEffect(() => {
     const map = synced.current;
-    if (!FIREBASE_ENABLED || !map || readOnly) return;
+    const before = lastItems.current;
+    lastItems.current = items;
+    if (!FIREBASE_ENABLED || readOnly) return;
+    if (!map) {
+      // the listener has not answered yet (slow or offline): a removal made now used to be skipped, and the next
+      // server answer put the item back. Delete this user's own items directly instead.
+      if (!authUid) return;
+      const now = new Set(items.map((it) => docKey(it.id)));
+      before.forEach((it) => {
+        const id = docKey(it.id);
+        const mine = [it.ownerUid, it.renterUid, it.sellerUid].includes(authUid);
+        if (now.has(id) || !mine) return;
+        pendingDeletes.current.add(id);
+        removeDoc(name, id).catch((e) => { pendingDeletes.current.delete(id); cloudFail(key)(e); });
+      });
+      return;
+    }
     const ids = new Set();
     items.forEach((it) => {
       const id = docKey(it.id);
@@ -16424,7 +16455,7 @@ function useCollectionSync(key, items, setItems, authUid, report, queries) {
       if (map.get(id) !== stableJson(it)) push(it);
     });
     [...map.keys()].forEach((id) => {
-      if (!ids.has(id)) { map.delete(id); removeDoc(name, id).catch(() => {}); }
+      if (!ids.has(id)) { map.delete(id); removeDoc(name, id).catch(cloudFail(key)); }
     });
   }, [items]); // eslint-disable-line
 }
