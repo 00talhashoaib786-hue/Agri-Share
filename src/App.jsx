@@ -395,6 +395,38 @@ const RTL_FALLBACK = "ur";
 
 const T = {
   en: {
+    "h2_title": "Pakistan's Direct Agri-Machinery, Land & Crop Platform",
+    "h2_sub": "مشینری کرایہ، زمین ٹھیکہ اور فصل کی خرید و فروخت، بغیر کمیشن",
+    "h2_tabs_label": "What do you need?",
+    "h2_tab_machine": "Rent Machinery",
+    "h2_tab_land": "Zameen Thaika (Land)",
+    "h2_tab_crop": "Agri-Market (Crops)",
+    "h2_tab_boli": "Post a Request (Apni Boli)",
+    "h2_district": "District / City",
+    "h2_any_pk": "All Pakistan",
+    "h2_any_district": "Any district",
+    "h2_machine": "Machine type",
+    "h2_crop": "Crop",
+    "h2_crop_action": "I want to",
+    "h2_crop_sell": "Sell my crop",
+    "h2_crop_buy": "Buy crops",
+    "h2_btn_machine": "Find Now",
+    "h2_btn_land": "Find Land",
+    "h2_btn_crop": "Open Market",
+    "h2_btn_boli": "Post Request",
+    "h2_owner_q": "Apni machinery ya zameen hai?",
+    "h2_owner_cta": "List for Free & Earn",
+    "h2_tr1": "Direct Farmer-to-Owner (Zero Middleman)",
+    "h2_tr2_free": "100% Free, Zero Commission",
+    "h2_tr2_fee": "Only 1% Service Fee",
+    "h2_tr4": "Urdu Voice Kisan Helper",
+    "nav_list_earn": "List Machine / Earn",
+    "nav_list_earn_s": "List & Earn",
+    "nav_free": "FREE",
+    "hub_marketplace_t": "Find & Rent Machinery",
+    "hub_marketplace_s": "Tractors, harvesters and more near you",
+    "hub_tag_boli": "Apni Boli",
+    "hub_tag_earn": "EARN",
     kc_title: "Kisan Munafa & Rental Calculator",
     kc_sub: "Check your direct-sale profit or monthly machine rental income.",
     kc_mode_crop: "Crop profit",
@@ -1693,6 +1725,38 @@ const T = {
     ad_fuel_auto_on: "Automatic daily fuel rates are on again."
   },
   ur: {
+    "h2_title": "پاکستان کا براہ راست زرعی مشینری، زمین اور فصل پلیٹ فارم",
+    "h2_sub": "مشینری کرایہ، زمین ٹھیکہ اور فصل کی خرید و فروخت، بغیر کمیشن",
+    "h2_tabs_label": "آپ کو کیا چاہیے؟",
+    "h2_tab_machine": "مشینری کرایہ پر",
+    "h2_tab_land": "زمین ٹھیکہ",
+    "h2_tab_crop": "ایگری مارکیٹ (فصل)",
+    "h2_tab_boli": "درخواست دیں (اپنی بولی)",
+    "h2_district": "ضلع / شہر",
+    "h2_any_pk": "پورا پاکستان",
+    "h2_any_district": "کوئی بھی ضلع",
+    "h2_machine": "مشین کی قسم",
+    "h2_crop": "فصل",
+    "h2_crop_action": "آپ کیا چاہتے ہیں؟",
+    "h2_crop_sell": "اپنی فصل بیچیں",
+    "h2_crop_buy": "فصل خریدیں",
+    "h2_btn_machine": "ابھی تلاش کریں",
+    "h2_btn_land": "زمین تلاش کریں",
+    "h2_btn_crop": "مارکیٹ کھولیں",
+    "h2_btn_boli": "درخواست بھیجیں",
+    "h2_owner_q": "اپنی مشینری یا زمین ہے؟",
+    "h2_owner_cta": "مفت لسٹ کریں اور کمائیں",
+    "h2_tr1": "کسان سے مالک براہ راست (کوئی آڑھتی نہیں)",
+    "h2_tr2_free": "100٪ مفت، کوئی کمیشن نہیں",
+    "h2_tr2_fee": "صرف 1٪ سروس فیس",
+    "h2_tr4": "اردو آواز کسان ہیلپر",
+    "nav_list_earn": "مشین لسٹ کریں / کمائیں",
+    "nav_list_earn_s": "لسٹ کریں، کمائیں",
+    "nav_free": "مفت",
+    "hub_marketplace_t": "مشینری تلاش کریں اور کرایہ پر لیں",
+    "hub_marketplace_s": "قریب ٹریکٹر، ہارویسٹر اور مزید",
+    "hub_tag_boli": "اپنی بولی",
+    "hub_tag_earn": "کمائیں",
     kc_title: "کسان منافع اور کرایہ کیلکولیٹر",
     kc_sub: "براہ راست فروخت کا منافع یا مشین کے ماہانہ کرایہ کی آمدنی دیکھیں۔",
     kc_mode_crop: "فصل کا منافع",
@@ -2991,6 +3055,38 @@ const T = {
     ad_fuel_auto_on: "خودکار روزانہ ایندھن ریٹ دوبارہ چالو ہیں۔"
   },
   pa: {
+    "h2_title": "پاکستان دا سدھا زرعی مشینری، زمین تے فصل پلیٹ فارم",
+    "h2_sub": "مشینری کرایہ، زمین ٹھیکہ تے فصل دی خرید وکری، بغیر کمیشن",
+    "h2_tabs_label": "تہانوں کی چاہیدا اے؟",
+    "h2_tab_machine": "مشینری کرائے تے",
+    "h2_tab_land": "زمین ٹھیکہ",
+    "h2_tab_crop": "ایگری مارکیٹ (فصل)",
+    "h2_tab_boli": "درخواست دیو (اپنی بولی)",
+    "h2_district": "ضلع / شہر",
+    "h2_any_pk": "سارا پاکستان",
+    "h2_any_district": "کوئی وی ضلع",
+    "h2_machine": "مشین دی قسم",
+    "h2_crop": "فصل",
+    "h2_crop_action": "تسیں کی چاہندے او؟",
+    "h2_crop_sell": "اپنی فصل ویچو",
+    "h2_crop_buy": "فصل خریدو",
+    "h2_btn_machine": "ہنے لبھو",
+    "h2_btn_land": "زمین لبھو",
+    "h2_btn_crop": "مارکیٹ کھولو",
+    "h2_btn_boli": "درخواست گھلو",
+    "h2_owner_q": "تہاڈے کول مشینری یا زمین اے؟",
+    "h2_owner_cta": "مفت لسٹ کرو تے کماؤ",
+    "h2_tr1": "کسان توں مالک سدھا (کوئی آڑھتی نہیں)",
+    "h2_tr2_free": "100٪ مفت، کوئی کمیشن نہیں",
+    "h2_tr2_fee": "صرف 1٪ سروس فیس",
+    "h2_tr4": "اردو آواز کسان ہیلپر",
+    "nav_list_earn": "مشین لسٹ کرو / کماؤ",
+    "nav_list_earn_s": "لسٹ کرو، کماؤ",
+    "nav_free": "مفت",
+    "hub_marketplace_t": "مشینری لبھو تے کرائے تے لوو",
+    "hub_marketplace_s": "نیڑے ٹریکٹر، ہارویسٹر تے ہور",
+    "hub_tag_boli": "اپنی بولی",
+    "hub_tag_earn": "کماؤ",
     kc_title: "کسان منافع تے کرایہ کیلکولیٹر",
     kc_sub: "سدھی وکری دا منافع یا مشین دے مہینے دے کرائے دی آمدن ویکھو۔",
     kc_mode_crop: "فصل دا منافع",
@@ -4192,6 +4288,38 @@ const T = {
     ad_fuel_auto_on: "آٹو روزانہ تیل ریٹ مڑ چالو نیں۔"
   },
   sd: {
+    "h2_title": "پاڪستان جو سڌو زرعي مشينري، زمين ۽ فصل پليٽ فارم",
+    "h2_sub": "مشينري ڪرائي تي، زمين ٺيڪي تي ۽ فصل جي خريد وڪرو، بغير ڪميشن",
+    "h2_tabs_label": "توهان کي ڇا گهرجي؟",
+    "h2_tab_machine": "مشينري ڪرائي تي",
+    "h2_tab_land": "زمين ٺيڪو",
+    "h2_tab_crop": "ايگري مارڪيٽ (فصل)",
+    "h2_tab_boli": "درخواست ڏيو (اپني بولي)",
+    "h2_district": "ضلعو / شهر",
+    "h2_any_pk": "سڄو پاڪستان",
+    "h2_any_district": "ڪو به ضلعو",
+    "h2_machine": "مشين جو قسم",
+    "h2_crop": "فصل",
+    "h2_crop_action": "توهان ڇا ٿا چاهيو؟",
+    "h2_crop_sell": "پنهنجو فصل وڪڻو",
+    "h2_crop_buy": "فصل خريد ڪريو",
+    "h2_btn_machine": "هاڻي ڳوليو",
+    "h2_btn_land": "زمين ڳوليو",
+    "h2_btn_crop": "مارڪيٽ کوليو",
+    "h2_btn_boli": "درخواست موڪليو",
+    "h2_owner_q": "توهان وٽ مشينري يا زمين آهي؟",
+    "h2_owner_cta": "مفت لسٽ ڪريو ۽ ڪمايو",
+    "h2_tr1": "هاري کان مالڪ سڌو (ڪو آڙهتي ناهي)",
+    "h2_tr2_free": "100٪ مفت، ڪو ڪميشن ناهي",
+    "h2_tr2_fee": "صرف 1٪ سروس فيس",
+    "h2_tr4": "اردو آواز ڪسان هيلپر",
+    "nav_list_earn": "مشين لسٽ ڪريو / ڪمايو",
+    "nav_list_earn_s": "لسٽ ڪريو، ڪمايو",
+    "nav_free": "مفت",
+    "hub_marketplace_t": "مشينري ڳوليو ۽ ڪرائي تي وٺو",
+    "hub_marketplace_s": "ويجهو ٽريڪٽر، هارويسٽر ۽ ٻيو",
+    "hub_tag_boli": "اپني بولي",
+    "hub_tag_earn": "ڪمايو",
     kc_title: "هاري منافعو ۽ ڪرائي ڪيلڪيوليٽر",
     kc_sub: "سڌي وڪري جو منافعو يا مشين جي مهيني جي ڪرائي جي آمدني ڏسو.",
     kc_mode_crop: "فصل جو منافعو",
@@ -5394,6 +5522,38 @@ const T = {
     ad_fuel_auto_on: "خودڪار روزاني تيل اگهه ٻيهر چالو آهن۔"
   },
   ps: {
+    "h2_title": "د پاکستان مستقیم کرهنیز ماشینونو، ځمکې او فصل پلیټفارم",
+    "h2_sub": "د ماشینونو کرایه، د ځمکې ټیکه او د فصل پېر او پلور، پرته له کمیشن",
+    "h2_tabs_label": "تاسو ته څه په کار دي؟",
+    "h2_tab_machine": "ماشینونه په کرایه",
+    "h2_tab_land": "د ځمکې ټیکه",
+    "h2_tab_crop": "اګري مارکېټ (فصل)",
+    "h2_tab_boli": "غوښتنه وکړئ (اپني بولي)",
+    "h2_district": "ضلع / ښار",
+    "h2_any_pk": "ټول پاکستان",
+    "h2_any_district": "هر ضلع",
+    "h2_machine": "د ماشین ډول",
+    "h2_crop": "فصل",
+    "h2_crop_action": "تاسو څه غواړئ؟",
+    "h2_crop_sell": "خپل فصل وپلورئ",
+    "h2_crop_buy": "فصل واخلئ",
+    "h2_btn_machine": "اوس ولټوئ",
+    "h2_btn_land": "ځمکه ولټوئ",
+    "h2_btn_crop": "مارکېټ پرانیزئ",
+    "h2_btn_boli": "غوښتنه ولېږئ",
+    "h2_owner_q": "ماشین یا ځمکه لرئ؟",
+    "h2_owner_cta": "وړیا لیست کړئ او وګټئ",
+    "h2_tr1": "له بزګر څخه مالک ته مستقیم (هیڅ منځګړی نشته)",
+    "h2_tr2_free": "100٪ وړیا، هیڅ کمیشن نشته",
+    "h2_tr2_fee": "یوازې 1٪ د خدمت فیس",
+    "h2_tr4": "اردو غږیز کسان هیلپر",
+    "nav_list_earn": "ماشین لیست کړئ / وګټئ",
+    "nav_list_earn_s": "لیست کړئ، وګټئ",
+    "nav_free": "وړیا",
+    "hub_marketplace_t": "ماشینونه ومومئ او په کرایه یې واخلئ",
+    "hub_marketplace_s": "نږدې ټراکټور، هارویسټر او نور",
+    "hub_tag_boli": "اپني بولي",
+    "hub_tag_earn": "ګټه",
     kc_title: "د بزګر ګټې او کرایې حساب کوونکی",
     kc_sub: "د مستقیم پلور ګټه یا د ماشین د میاشتني کرایې عاید وګورئ.",
     kc_mode_crop: "د فصل ګټه",
@@ -6317,6 +6477,38 @@ const T = {
     ad_fuel_auto_on: "خودکار ورځني نرخونه بیا فعال شول."
   },
   bal: {
+    "h2_title": "پاکستانءِ سرراستیں زراعتی مشینری، زمین ءُ کِشتءِ پلیٹ فارم",
+    "h2_sub": "مشینریءِ کرایہ، زمینءِ ٹھیکہ ءُ کِشتءِ زیگ ءُ بہا، بے کمیشن",
+    "h2_tabs_label": "شمارا چے پکار اِنت؟",
+    "h2_tab_machine": "مشینری کرایہءَ",
+    "h2_tab_land": "زمینءِ ٹھیکہ",
+    "h2_tab_crop": "ایگری مارکیٹ (کِشت)",
+    "h2_tab_boli": "درخواست دئے (اپنی بولی)",
+    "h2_district": "ضلع / شہر",
+    "h2_any_pk": "سجّیں پاکستان",
+    "h2_any_district": "ہر ضلع",
+    "h2_machine": "مشینءِ ڈول",
+    "h2_crop": "کِشت",
+    "h2_crop_action": "شما چے لوٹیت؟",
+    "h2_crop_sell": "وتی کِشتءَ بہا کن",
+    "h2_crop_buy": "کِشت بزیر",
+    "h2_btn_machine": "انوں شوہاز کن",
+    "h2_btn_land": "زمین شوہاز کن",
+    "h2_btn_crop": "مارکیٹءَ پچ کن",
+    "h2_btn_boli": "درخواست راہ دئے",
+    "h2_owner_q": "شمئے کرّا مشینری یا زمین ہست؟",
+    "h2_owner_cta": "مُپت لسٹ کن ءُ کٹ",
+    "h2_tr1": "بزگرءَ چہ واہُندءَ سرراست (هچ دلال نیست)",
+    "h2_tr2_free": "100٪ مُپت، هچ کمیشن نیست",
+    "h2_tr2_fee": "بس 1٪ سروس فیس",
+    "h2_tr4": "اردو توارءِ کسان ہیلپر",
+    "nav_list_earn": "مشین لسٹ کن / کٹ",
+    "nav_list_earn_s": "لسٹ کن، کٹ",
+    "nav_free": "مُپت",
+    "hub_marketplace_t": "مشینری شوہاز کن ءُ کرایہءَ بزیر",
+    "hub_marketplace_s": "نزّیکیں ٹریکٹر، ہارویسٹر ءُ دگہ",
+    "hub_tag_boli": "اپنی بولی",
+    "hub_tag_earn": "کٹ",
     kc_title: "بزگرءِ نپ ءُ کرایہءِ کیلکولیٹر",
     kc_sub: "سرراستیں بہاءءِ نپ یا مشینءِ ماہیگیں کرایہءِ آمدن بچارات.",
     kc_mode_crop: "کِشتءِ نپ",
@@ -7990,7 +8182,7 @@ function NavBadge({ n, alert }) {
   return n > 0 ? <span className={`min-w-[18px] rounded-full px-1.5 text-center text-[11px] font-bold leading-[18px] ${alert ? "bg-red-600 text-white" : "bg-gold text-soil"}`} aria-label={alert ? `${n} new` : undefined}>{n}</span> : null;
 }
 
-function Header({ t, lang, setLang, tab, setTab, pendingCount, activeCount, tabs, account, country, setCountry, activityCount, onActivity, adminCount = 0, onTour }) {
+function Header({ t, lang, setLang, tab, setTab, pendingCount, activeCount, tabs, account, country, setCountry, activityCount, onActivity, adminCount = 0, onTour, onList }) {
   return (
     <>
     <header className="sticky top-0 z-40 w-full max-w-full border-b border-forest/10 bg-white/95 shadow-[0_1px_0_rgba(20,90,50,0.04)] backdrop-blur">
@@ -8003,6 +8195,14 @@ function Header({ t, lang, setLang, tab, setTab, pendingCount, activeCount, tabs
           </span>
         </button>
         <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {onList && (
+            <button type="button" onClick={onList} data-cta="list-earn"
+              className="hidden min-h-[44px] items-center gap-1.5 rounded-full bg-[#F59E0B] px-3 text-sm font-extrabold text-[#1E293B] shadow-sm ring-1 ring-[#D97706] transition hover:-translate-y-0.5 hover:bg-[#FBBF24] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest min-[440px]:inline-flex">
+              <HandCoins className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="whitespace-nowrap rtl:leading-[2] xl:hidden">{t("nav_list_earn_s")}</span>
+              <span className="hidden whitespace-nowrap rtl:leading-[2] xl:inline">{t("nav_list_earn")}</span>
+            </button>
+          )}
           {onTour && (
             <button type="button" onClick={onTour} className="hidden min-h-[44px] items-center gap-1.5 rounded-full md:inline-flex border border-forest/15 bg-white/80 px-2.5 py-2 text-sm font-bold text-forest shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:px-3" aria-label={t("tour_btn")}>
               <Compass className="h-4 w-4" aria-hidden="true" /><span className="hidden text-xs xl:inline xl:text-sm">{t("tour_btn")}</span>
@@ -8018,18 +8218,21 @@ function Header({ t, lang, setLang, tab, setTab, pendingCount, activeCount, tabs
         </div>
       </div>
       {/* desktop tab bar */}
-      <nav data-nav className="mx-auto hidden max-w-6xl items-center gap-1 overflow-x-auto px-4 sm:px-6 lg:flex" aria-label="Main">
-        {tabs.map(({ key, label, icon: Icon }) => (
-          <button key={key} onClick={() => setTab(key)} aria-current={tab === key ? "page" : undefined}
-            className={`relative flex items-center gap-1.5 whitespace-nowrap px-3 pb-2.5 pt-1.5 text-sm font-semibold transition ${tab === key ? "text-forest" : "text-soil/80 hover:text-forest"}`}>
-            <Icon className="h-4 w-4" aria-hidden="true" />{t(label)}
+      <nav data-nav className="mx-auto hidden max-w-6xl overflow-x-auto px-4 sm:px-6 lg:block" aria-label="Main">
+        <div className="mx-auto flex w-max items-center gap-1">
+        {tabs.map(({ key, label, short, icon: Icon }) => (
+          <button key={key} onClick={() => setTab(key)} aria-current={tab === key ? "page" : undefined} title={t(label)}
+            className={`relative flex items-center gap-1.5 whitespace-nowrap px-2.5 pb-2.5 pt-1.5 text-sm font-semibold transition 2xl:px-3 ${tab === key ? "text-forest" : "text-soil/80 hover:text-forest"}`}>
+            <Icon className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="2xl:hidden">{t(short || label)}</span><span className="hidden 2xl:inline">{t(label)}</span>
             {key === "bookings" && <NavBadge n={activeCount} />}
             {key === "owner-portal" && <NavBadge n={pendingCount} />}
+            {key === "live-request" && <span className="rounded-full bg-[#DC2626] px-1.5 text-[10px] font-extrabold leading-4 text-white rtl:leading-[1.8]">{t("nav_free")}</span>}
             {key === "govt" && <span className="rounded-full bg-gold/30 px-1.5 text-[10px] font-bold text-soil">{t("soon")}</span>}
             {key === "admin" && <NavBadge n={adminCount} alert />}
             <span className={`absolute inset-x-2 bottom-0 h-[3px] rounded-t-full transition-all ${tab === key ? "bg-forest" : "bg-transparent"}`} aria-hidden="true" />
           </button>
         ))}
+        </div>
       </nav>
     </header>
     {/* phones: country & language scroll away with the page so the sticky bar stays one compact row */}
@@ -8100,112 +8303,143 @@ function BottomNav({ t, tab, setTab, tabs, activeCount, pendingCount, onActivity
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero: split layout, two role CTAs, live counts; trust strip below   */
+/* Hero: one full-bleed banner, 4 colour-coded intent tabs above one   */
+/* search bar, an owner prompt and a slim translucent trust strip.     */
 /* ------------------------------------------------------------------ */
-function Hero({ t, onFind, onList, onLive, onLand, isEnglish, stats }) {
+// one-shot hand-off from the hero's Agri-Market tab (crop + sell/buy) to AgriMandi when it mounts
+const heroIntent = { mandi: null };
+const HERO_TABS = [
+  { k: "machine", icon: Tractor, label: "h2_tab_machine", btn: "h2_btn_machine", color: "#14532D", dot: "#4ADE80" },
+  { k: "land", icon: Sprout, label: "h2_tab_land", btn: "h2_btn_land", color: "#0F766E", dot: "#2DD4BF" },
+  { k: "crop", icon: Wheat, label: "h2_tab_crop", btn: "h2_btn_crop", color: "#B45309", dot: "#FBBF24" },
+  { k: "boli", icon: Radar, label: "h2_tab_boli", btn: "h2_btn_boli", color: "#BE123C", dot: "#FB7185" },
+];
+const heroSelCls = "w-full min-w-0 cursor-pointer truncate bg-transparent text-sm font-bold text-soil focus:outline-none rtl:leading-[2]";
+function HeroField({ id, label, children }) {
   return (
-    <section className="relative overflow-hidden bg-forest text-ivory">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden="true" style={{ backgroundImage: "repeating-linear-gradient(-8deg, #FAF8EE 0 2px, transparent 2px 26px)" }} />
-      <div className="pointer-events-none absolute -top-32 start-1/3 h-80 w-80 rounded-full bg-leaf/30 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -bottom-24 -end-24 h-80 w-80 rounded-full bg-gold/25 blur-3xl" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pb-20 lg:pt-14">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full bg-ivory/10 px-3 py-1 text-xs font-semibold text-ivory/90 ring-1 ring-ivory/20 backdrop-blur">
-            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-gold" /></span>
-            {t("hero_kicker")}
-          </p>
-          <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.18] tracking-tight sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.15]">{t("hero_title")}</h1>
-          {isEnglish && <p className="mt-2 text-base font-medium italic text-ivory/80 sm:text-lg" lang="ur-Latn">"{t("hero_local")}"</p>}
-          {/* phones and tablets: the three machine photos sit right under the title (the collage below is desktop only) */}
-          <div className="mt-5 grid grid-cols-3 gap-2 lg:hidden">
-            {[["tractor", "high"], ["harvester", "eager"], ["drone", "eager"]].map(([c, p]) => (
-              <figure key={c} className="relative aspect-[4/3] min-h-[72px] overflow-hidden rounded-2xl bg-ivory/10 ring-1 ring-ivory/20">
-                <MachinePhoto category={c} className="absolute inset-0 h-full w-full" alt={t("one_" + c)} priority={p} width={320} height={240} />
-                <figcaption className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/75 to-transparent px-2 pb-1 pt-5 text-[10px] font-bold text-white min-[400px]:text-[11px]">{t("one_" + c)}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="mt-4 max-w-xl text-base text-ivory/80 sm:text-lg">{t("hero_desc")}</p>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2">
-            <button onClick={onLive} className="group flex items-center gap-3 rounded-2xl bg-gold p-4 text-start text-soil shadow-xl shadow-black/15 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-soil/10"><Tractor className="h-6 w-6" aria-hidden="true" /></span>
-              <span className="hero-card-body min-w-0 flex-1">
-                <span className="hero-card-text block text-[11px] font-bold uppercase tracking-wider text-soil/80">{t("hero_role_farmer")}</span>
-                <span className="hero-card-text block font-display text-lg font-extrabold leading-tight">{t("hero_need")}</span>
-                <span className="hero-card-text block text-xs font-semibold text-soil/80">{t("cta_live")}</span>
-              </span>
-              <ArrowRight className="h-5 w-5 shrink-0 transition group-hover:translate-x-1 rtl:-scale-x-100" aria-hidden="true" />
-            </button>
-            <button onClick={onList} className="group flex items-center gap-3 rounded-2xl bg-ivory/10 p-4 text-start text-ivory ring-1 ring-ivory/25 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:bg-ivory/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ivory/10"><Coins className="h-6 w-6 text-gold" aria-hidden="true" /></span>
-              <span className="hero-card-body min-w-0 flex-1">
-                <span className="hero-card-text block text-[11px] font-bold uppercase tracking-wider text-ivory/80">{t("hero_role_owner")}</span>
-                <span className="hero-card-text block font-display text-lg font-extrabold leading-tight">{t("hero_earn")}</span>
-                <span className="hero-card-text block text-xs font-semibold text-ivory/80">{t("cta_list")}</span>
-              </span>
-              <ArrowRight className="h-5 w-5 shrink-0 transition group-hover:translate-x-1 rtl:-scale-x-100" aria-hidden="true" />
-            </button>
-          </div>
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-            <button onClick={onFind} className="inline-flex items-center gap-1.5 text-sm font-bold text-ivory/80 underline-offset-4 hover:text-ivory hover:underline"><Search className="h-4 w-4" aria-hidden="true" />{t("cta_find")}</button>
-            {onLand && <button onClick={onLand} className="inline-flex items-center gap-1.5 text-sm font-bold text-gold underline-offset-4 hover:underline"><Sprout className="h-4 w-4" aria-hidden="true" />{t("hero_land")}</button>}
-          </div>
+    <label htmlFor={id} className="flex min-h-[52px] min-w-0 flex-col justify-center rounded-xl bg-ivory px-3 py-1 ring-1 ring-soil/10 focus-within:ring-2 focus-within:ring-forest">
+      <span className="text-[11px] font-semibold text-soil/70 rtl:leading-[1.8]">{label}</span>
+      {children}
+    </label>
+  );
+}
+function Hero({ t, lang, country = "PK", userLoc, setUserLoc, setFilters, onFind, onList, onLive, onLand, onMandi }) {
+  const regions = useMemo(() => [...regionsFor(country)].sort((x, y) => x.name.localeCompare(y.name)), [country]);
+  const [tab, setTabK] = useState("machine");
+  const [district, setDistrict] = useState(() => (userLoc && userLoc.district && regionsFor(country).some((r) => r.name === userLoc.district) ? userLoc.district : ""));
+  const [cat, setCat] = useState("all");
+  const [crop, setCrop] = useState("wheat");
+  const [cropView, setCropView] = useState("sell");
+  const cur = HERO_TABS.find((x) => x.k === tab) || HERO_TABS[0];
+  // the chosen district becomes the farm location (a precise GPS pin in the same district is kept)
+  const applyDistrict = () => {
+    const d = district && regions.find((r) => r.name === district);
+    if (!d) return false;
+    if (setUserLoc && !(userLoc && userLoc.district === d.name)) setUserLoc({ country, province: d.province, district: d.name, village: "", lat: d.lat, lng: d.lng, source: "district" });
+    return true;
+  };
+  const go = (e) => {
+    e.preventDefault();
+    if (tab === "machine") {
+      const picked = applyDistrict();
+      if (setFilters) setFilters((f) => ({ ...f, category: cat, province: "all", query: "", nationwide: !picked }));
+      onFind();
+    } else if (tab === "land") { applyDistrict(); onLand(); }
+    else if (tab === "crop") { heroIntent.mandi = { crop, view: cropView }; onMandi(); }
+    else { applyDistrict(); onLive(cat === "all" ? null : cat); }
+  };
+  const trust = [t("h2_tr1"), t(FREE_PLATFORM ? "h2_tr2_free" : "h2_tr2_fee"), t("tr3_t"), t("h2_tr4")];
+  const cols = tab === "land" ? "sm:grid-cols-[1fr_auto]" : "sm:grid-cols-[1fr_1fr_auto]";
+  return (
+    <section className="relative isolate overflow-hidden bg-forest text-ivory" aria-labelledby="hero-h">
+      <img src="/crops/wheat.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0B2E1A]/90 via-[#0B2E1A]/80 to-[#06180D]/95" aria-hidden="true" />
+      <div className="mx-auto max-w-4xl px-4 pb-7 pt-7 text-center sm:px-6 sm:pb-8 sm:pt-14 lg:pb-10 lg:pt-16">
+        <h1 id="hero-h" className="mx-auto max-w-3xl font-display text-3xl font-extrabold leading-[1.2] tracking-tight sm:text-4xl lg:text-5xl lg:leading-[1.15] rtl:leading-[1.8]">{t("h2_title")}</h1>
+        <p dir="rtl" lang={lang === "en" || lang === "ur" ? "ur" : undefined} className={`mx-auto mt-3 max-w-2xl text-base leading-[2] text-ivory/85 sm:text-lg ${lang === "en" ? "font-urdu" : ""}`}>{t("h2_sub")}</p>
+
+        <div role="tablist" aria-label={t("h2_tabs_label")} className="mx-auto mt-5 grid max-w-3xl grid-cols-2 gap-2 sm:mt-7 sm:grid-cols-4">
+          {HERO_TABS.map(({ k, icon: Icon, label, color, dot }) => {
+            const on = tab === k;
+            return (
+              <button key={k} type="button" role="tab" id={"ht-" + k} aria-selected={on} aria-controls="hero-panel" onClick={() => setTabK(k)}
+                style={on ? { backgroundColor: color } : undefined}
+                className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-2 py-2 text-sm font-bold leading-tight transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rtl:leading-[1.8] ${on ? "text-white shadow-lg ring-2 ring-white/70" : "bg-white/10 text-ivory ring-1 ring-white/20 backdrop-blur hover:bg-white/20"}`}>
+                {on ? <Icon className="h-4 w-4 shrink-0" aria-hidden="true" /> : <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: dot }} aria-hidden="true" />}
+                <span>{t(label)}</span>
+              </button>
+            );
+          })}
         </div>
-        {/* photo collage with live counts */}
-        <div className="relative hidden h-[420px] lg:block" aria-hidden="true">
-          <div className="absolute end-0 top-0 h-[300px] w-[78%] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-ivory/20"><MachinePhoto category="tractor" className="h-full w-full" alt="" priority="high" width={960} height={540} /></div>
-          <div className="absolute bottom-0 start-0 h-[190px] w-[48%] overflow-hidden rounded-3xl shadow-2xl ring-4 ring-forest"><MachinePhoto category="harvester" className="h-full w-full" alt="" /></div>
-          <div className="absolute bottom-6 end-6 h-[150px] w-[36%] overflow-hidden rounded-3xl shadow-2xl ring-4 ring-forest"><MachinePhoto category="drone" className="h-full w-full" alt="" /></div>
-          <div className="float-y absolute start-4 top-10 rounded-2xl bg-white/90 p-3 text-soil shadow-xl ring-1 ring-white/60 backdrop-blur-xl">
-            <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-leafink"><span className="h-2 w-2 animate-pulse rounded-full bg-leaf" />{t("hero_live")}</p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-forest">{stats.machines}</p>
-            <p className="text-xs text-soil/80">{t("hero_machines")}</p>
-          </div>
-          <div className="float-y-slow absolute bottom-[200px] end-[40%] rounded-2xl bg-white/90 px-3 py-2.5 text-soil shadow-xl ring-1 ring-white/60 backdrop-blur-xl">
-            <p className="flex items-center gap-2 text-sm font-bold text-forest"><BadgeCheck className="h-5 w-5 text-leafink" />{stats.owners} {t("hero_owners")}</p>
-            {stats.bookings > 0 && <p className="text-xs text-soil/80">{stats.bookings} {t("hero_bookings")}</p>}
-          </div>
-        </div>
+
+        <form id="hero-panel" role="tabpanel" aria-labelledby={"ht-" + tab} onSubmit={go} className={`mx-auto mt-3 grid max-w-3xl gap-2 rounded-2xl bg-white p-2 text-start text-soil shadow-2xl shadow-black/30 ${cols}`}>
+          {tab !== "crop" && (
+            <HeroField id="hs-district" label={t("h2_district")}>
+              <select id="hs-district" value={district} onChange={(e) => setDistrict(e.target.value)} className={heroSelCls}>
+                <option value="">{t(tab === "machine" ? "h2_any_pk" : "h2_any_district")}</option>
+                {regions.map((r) => <option key={r.name} value={r.name}>{r.name}</option>)}
+              </select>
+            </HeroField>
+          )}
+          {(tab === "machine" || tab === "boli") && (
+            <HeroField id="hs-cat" label={t("h2_machine")}>
+              <select id="hs-cat" value={cat} onChange={(e) => setCat(e.target.value)} className={heroSelCls}>
+                <option value="all">{t("cat_all")}</option>
+                {CATEGORIES.map((c) => <option key={c} value={c}>{t("one_" + c)}</option>)}
+              </select>
+            </HeroField>
+          )}
+          {tab === "crop" && (<>
+            <HeroField id="hs-crop" label={t("h2_crop")}>
+              <select id="hs-crop" value={crop} onChange={(e) => setCrop(e.target.value)} className={heroSelCls}>
+                {ALL_CROP_KEYS.map((c) => <option key={c} value={c}>{t("crop_" + c)}</option>)}
+              </select>
+            </HeroField>
+            <HeroField id="hs-cropview" label={t("h2_crop_action")}>
+              <select id="hs-cropview" value={cropView} onChange={(e) => setCropView(e.target.value)} className={heroSelCls}>
+                <option value="sell">{t("h2_crop_sell")}</option>
+                <option value="buy">{t("h2_crop_buy")}</option>
+              </select>
+            </HeroField>
+          </>)}
+          <button type="submit" style={{ backgroundColor: cur.color }}
+            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl px-6 text-base font-extrabold text-white shadow-md transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soil focus-visible:ring-offset-2 rtl:leading-[2]">
+            <Search className="h-5 w-5 shrink-0" aria-hidden="true" />{t(cur.btn)}
+          </button>
+        </form>
+
+        <p className="mt-4 text-sm text-ivory/85 sm:text-base rtl:leading-[2]">
+          {t("h2_owner_q")}{" "}
+          <button type="button" onClick={onList} className="inline-flex items-center gap-1 rounded font-extrabold text-[#FBBF24] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]">
+            {t("h2_owner_cta")}<ArrowRight className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+          </button>
+        </p>
+      </div>
+      <div className="border-t border-white/10 bg-black/30 backdrop-blur-sm">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-1.5 px-4 py-3 text-xs font-semibold text-ivory/90 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-6 sm:px-6 sm:text-sm">
+          {trust.map((x) => (
+            <li key={x} className="flex min-w-0 items-start gap-1.5 rtl:leading-[2] sm:items-center">
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80] sm:mt-0" aria-hidden="true" /><span>{x}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-function TrustStrip({ t }) {
-  const items = [
-    [ShieldCheck, t("tr1_t"), t("tr1_s")],
-    [HandCoins, t("tr2_t"), t("tr2_s")],
-    [Sprout, t("tr3_t"), t("tr3_s")],
-    [Headphones, t("tr4_t"), t("tr4_s")],
-  ];
-  return (
-    <div className="relative z-10 mx-auto -mt-8 max-w-6xl px-4 sm:px-6">
-      <ul className="grid gap-px overflow-hidden rounded-3xl bg-forest/10 shadow-xl shadow-forest/10 ring-1 ring-forest/10 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map(([Icon, title, sub]) => (
-          <li key={title} className="flex items-start gap-3 bg-white/95 p-4 backdrop-blur transition hover:bg-white">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10 text-forest"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-extrabold text-forest">{title}</span>
-              <span className="block text-xs leading-snug text-soil/80">{sub}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// "All PakAgriShare services": one tap into every portal, right under the hero on Home
+// "All PakAgriShare services": colour-coded by role and value, right under the hero on Home
 const HUB_TILES = [
-  { key: "live-request", icon: Radar, tone: "bg-leaf/15 text-leafink ring-leaf/30" },
-  { key: "land", icon: Sprout, tone: "bg-emerald-100 text-emerald-800 ring-emerald-300/60" },
-  { key: "agri-mandi", icon: Wheat, tone: "bg-gold/20 text-soil ring-gold/40" },
-  { key: "owner-portal", icon: HandCoins, tone: "bg-forest/10 text-forest ring-forest/20" },
-  { key: "bookings", icon: ClipboardList, tone: "bg-sky-100 text-sky-800 ring-sky-300/60" },
-  { key: "agri-agent", icon: Smartphone, tone: "bg-violet-100 text-violet-800 ring-violet-300/60" },
-  { key: "govt", icon: ShieldCheck, tone: "bg-soil/10 text-soil ring-soil/20", soon: true },
+  { key: "marketplace", icon: Tractor, badge: "bg-[#15803D] text-white", hover: "hover:ring-[#15803D]" },
+  { key: "live-request", icon: Radar, badge: "bg-[#BE123C] text-white", hover: "hover:ring-[#BE123C]", tag: "hub_tag_boli", tagCls: "bg-[#BE123C]/10 text-[#BE123C] ring-[#BE123C]/30" },
+  { key: "land", icon: Sprout, badge: "bg-[#0369A1] text-white", hover: "hover:ring-[#0369A1]" },
+  { key: "agri-mandi", icon: Wheat, badge: "bg-[#D97706] text-white", hover: "hover:ring-[#D97706]" },
+  { key: "owner-portal", icon: HandCoins, dark: true, badge: "bg-[#F59E0B] text-[#1E293B]", hover: "hover:ring-[#F59E0B]", tag: "hub_tag_earn", tagCls: "bg-[#F59E0B] text-[#1E293B] ring-[#F59E0B]" },
+  { key: "bookings", icon: ClipboardList, badge: "bg-[#15803D] text-white", hover: "hover:ring-[#15803D]" },
+  { key: "agri-agent", icon: Smartphone, badge: "bg-[#4338CA] text-white", hover: "hover:ring-[#4338CA]" },
+  { key: "govt", icon: ShieldCheck, badge: "bg-slate-400 text-white", hover: "hover:ring-slate-400", soon: true },
 ];
-function ServicesHub({ t, setTab }) {
+function ServicesHub({ t, setTab, onFind = () => {} }) {
   return (
     <section aria-labelledby="hub-title" data-tour="hub" className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
       <div className="mb-2.5 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
@@ -8213,19 +8447,21 @@ function ServicesHub({ t, setTab }) {
         <p className="text-xs text-soil/80 rtl:leading-[2]">{t("hub_sub")}</p>
       </div>
       <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {HUB_TILES.map(({ key, icon: Icon, tone, soon }) => (
+        {HUB_TILES.map(({ key, icon: Icon, badge, hover, tag, tagCls, dark, soon }) => (
           <li key={key} className="min-w-0">
-            <button type="button" onClick={() => setTab(key)} data-tour={"hub-" + key}
-              className="group flex h-full min-h-[76px] w-full flex-col gap-2 rounded-2xl bg-white p-3 text-start shadow-sm ring-1 ring-soil/10 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-leaf focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest active:scale-[0.98]">
+            <button type="button" onClick={() => (key === "marketplace" ? onFind() : setTab(key))} data-tour={"hub-" + key}
+              className={`group flex h-full min-h-[76px] w-full flex-col gap-2 rounded-2xl p-3 text-start shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:ring-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest active:scale-[0.98] ${hover} ${dark ? "bg-[#1E293B] ring-2 ring-[#F59E0B]/70" : soon ? "bg-slate-50 ring-1 ring-soil/10" : "bg-white ring-1 ring-soil/10"}`}>
               <span className="flex w-full items-start justify-between gap-2">
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ${tone}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm ${badge}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
                 {soon
-                  ? <span className="rounded-full bg-gold/25 px-2 py-0.5 text-[10px] font-bold leading-tight text-soil ring-1 ring-gold/40 rtl:leading-[1.8]">{t("soon")}</span>
-                  : <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-soil/50 transition group-hover:translate-x-0.5 group-hover:text-forest rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />}
+                  ? <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold leading-tight text-slate-600 rtl:leading-[1.8]">{t("soon")}</span>
+                  : tag
+                    ? <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold leading-tight ring-1 rtl:leading-[1.8] ${tagCls}`}>{t(tag)}</span>
+                    : <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-soil/50 transition group-hover:translate-x-0.5 group-hover:text-forest rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />}
               </span>
               <span className="min-w-0">
-                <span className="block break-words text-sm font-extrabold leading-snug text-forest rtl:leading-[2]">{t("hub_" + key + "_t")}</span>
-                <span className="mt-0.5 block break-words text-xs leading-snug text-soil/80 rtl:leading-[2]">{t("hub_" + key + "_s")}</span>
+                <span className={`block break-words text-sm font-extrabold leading-snug rtl:leading-[2] ${dark ? "text-white" : soon ? "text-slate-600" : "text-forest"}`}>{t("hub_" + key + "_t")}</span>
+                <span className={`mt-0.5 block break-words text-xs leading-snug rtl:leading-[2] ${dark ? "text-slate-300" : "text-soil/80"}`}>{t("hub_" + key + "_s")}</span>
               </span>
             </button>
           </li>
@@ -14052,8 +14288,8 @@ function CropSellerContact({ t, cropId }) {
 }
 
 // "Buy Crops (Live Harvests)": mills and bulk buyers browse open crop posts and send offers
-function CropBuyerMarket({ t, lang, session, requireAuth, posts, offers, toast }) {
-  const [crop, setCrop] = useState("all");
+function CropBuyerMarket({ initialCrop = null, t, lang, session, requireAuth, posts, offers, toast }) {
+  const [crop, setCrop] = useState(initialCrop && ALL_CROP_KEYS.includes(initialCrop) ? initialCrop : "all");
   const [offerFor, setOfferFor] = useState(null);
   const uid = session && session.uid;
   const myOffers = offers.filter((o) => o.buyerUid === uid).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
@@ -14249,7 +14485,9 @@ function AgriMandi({ notifyFounder = () => {}, walletBal = 0, onLowWallet = () =
   const requireAuth = (fn) => requireAuthProp((fresh) => { if (fresh) session = fresh; fn(fresh); });
   const startLoc = userLoc || (session && session.location) || null; // no sample village pre-filled
   const [errs, setErrs] = useState({});
-  const [f, setF] = useState(() => ({ crop: "wheat", qty: 100, grade: "A", loc: startLoc, village: locLabel(startLoc), rate: "", wallet: "jazzcash", walletNo: (session && session.phone) || "" }));
+  const [intent] = useState(() => heroIntent.mandi); // crop + sell/buy picked in the hero, if any
+  useEffect(() => { heroIntent.mandi = null; }, []);
+  const [f, setF] = useState(() => ({ crop: (intent && intent.crop) || "wheat", qty: 100, grade: "A", loc: startLoc, village: locLabel(startLoc), rate: "", wallet: "jazzcash", walletNo: (session && session.phone) || "" }));
   const [post, setPost] = useState(null);
   const [bids, setBids] = useState([]);
   const [scanning, setScanning] = useState(false);
@@ -14257,7 +14495,7 @@ function AgriMandi({ notifyFounder = () => {}, walletBal = 0, onLowWallet = () =
   const [receipt, setReceipt] = useState(null);
   const [confirm, setConfirm] = useState(null); // the listing just submitted, shown on the confirmation card
   const confirmRef = useRef(null), formRef = useRef(null), recentRef = useRef(null), bidsRef = useRef(null);
-  const [view, setView] = useState("sell"); // "sell" (farmer form) | "buy" (live harvests for mills / bulk buyers)
+  const [view, setView] = useState(() => (intent && intent.view === "buy" ? "buy" : "sell")); // "sell" (farmer form) | "buy" (live harvests for mills / bulk buyers)
   const [media, setMedia] = useState({ photos: [], video: "", videoUrl: "" });
   const [offers, setOffers] = useState([]); // crop_offers where I am the buyer or the seller
   const uid = session && session.uid;
@@ -14429,7 +14667,7 @@ function AgriMandi({ notifyFounder = () => {}, walletBal = 0, onLowWallet = () =
         ))}
       </div>
 
-      {view === "buy" ? <CropBuyerMarket t={t} lang={lang} session={session} requireAuth={requireAuth} posts={mandiPosts} offers={offers} toast={toast} /> : (<>
+      {view === "buy" ? <CropBuyerMarket initialCrop={intent && intent.crop} t={t} lang={lang} session={session} requireAuth={requireAuth} posts={mandiPosts} offers={offers} toast={toast} /> : (<>
       <KisanCalcCard t={t} lang={lang} initialMode="crop" collapsible />
       <div className="mb-6">
         <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
@@ -17177,14 +17415,15 @@ function App() {
   return (
     <DealsCtx.Provider value={dealsValue}>
     <div dir={langMeta.dir} lang={lang} className={`min-h-screen w-full max-w-full overflow-x-clip bg-ivory text-soil ${lang === "ur" || lang === "pa" ? "font-nastaliq" : langMeta.dir === "rtl" ? "font-urdu" : "font-sans"}`}>
-      <Header onTour={() => { setHelperOpen(false); setTab("marketplace"); setTourOpen(true); }} t={t} lang={lang} setLang={setLang} country={country} setCountry={setCountry} activityCount={activityCount} onActivity={() => setActivityOpen(true)} tab={showTab} setTab={setTab} pendingCount={pendingCount} activeCount={activeCount} tabs={tabs} adminCount={adminCount}
+      <Header onTour={() => { setHelperOpen(false); setTab("marketplace"); setTourOpen(true); }} t={t} lang={lang} setLang={setLang} country={country} setCountry={setCountry} activityCount={activityCount} onActivity={() => setActivityOpen(true)} tab={showTab} setTab={setTab} pendingCount={pendingCount} activeCount={activeCount} tabs={tabs} adminCount={adminCount} onList={() => setTab("owner-portal", "list")}
         account={<AccountMenu t={t} session={session} onSignIn={() => openAuth("signin")} onSignUp={() => openAuth("signup")} onSignOut={signOut} />} />
       <main id="main" className="w-full max-w-full overflow-x-clip pb-28 sm:pb-12">
         {showTab === "marketplace" && (
           <>
-            <Hero t={t} isEnglish={lang === "en"} stats={{ machines: publicListings.length, owners: new Set(publicListings.map((l) => l.ownerId)).size, bookings: bookings.length }} onFind={() => document.getElementById("market") && document.getElementById("market").scrollIntoView({ behavior: "smooth" })} onList={() => setTab("owner-portal", "list")} onLive={() => setTab("live-request")} onLand={() => setTab("land")} />
-            <TrustStrip t={t} />
-            <ServicesHub t={t} setTab={setTab} />
+            <Hero t={t} lang={lang} country={country} userLoc={userLoc} setUserLoc={setUserLoc} setFilters={setFilters}
+              onFind={() => setTimeout(() => { const el = document.getElementById("market"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60)}
+              onList={() => setTab("owner-portal", "list")} onLive={(cat) => { setLiveCat(typeof cat === "string" ? cat : null); setTab("live-request"); }} onLand={() => setTab("land")} onMandi={() => setTab("agri-mandi")} />
+            <ServicesHub t={t} setTab={setTab} onFind={() => { const el = document.getElementById("market"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }} />
             <Marketplace toast={toast} fuel={fuel} t={t} dn={dn} lang={lang} country={country} setCountry={setCountry} userLoc={userLoc} setUserLoc={setUserLoc} onLive={(cat) => { setLiveCat(typeof cat === "string" ? cat : null); setTab("live-request"); }} listings={publicListings} activeProvinces={settings.activeProvinces} onBook={(l, offer) => requireAuth(() => { setBookingOffer(!!offer); setBookingTarget(l); })} filters={filters} setFilters={setFilters}
               demoMode={demoMode} fallbackProps={{ t, dn, lang, session, requireAuth, saveDemand, toast, dieselPrice, onSendLead: sendLead }} />
             <KeypadBanner t={t} setTab={setTab} />
