@@ -16338,6 +16338,8 @@ const sortKeys = (v) => {
 };
 const stableJson = (v) => JSON.stringify(sortKeys(v));
 const docKey = (id) => String(id).replace(/\//g, "_");
+// items the user removed on purpose: deleted straight away, and never put back by a late server answer
+const REMOVED_IDS = new Set();
 // a private contact / media write that failed: log it and show the "not saved online" toast
 const cloudFail = (label) => (e) => {
   console.warn(`[PakAgriShare] ${label} not saved:`, e && e.code);
@@ -16423,7 +16425,8 @@ function useCollectionSync(key, items, setItems, authUid, report, queries) {
           next.push(it); toPush.push(it); // new on this device: upload
         } // else: deleted on another device, drop it here too
       });
-      list.forEach((d) => { const id = docKey(d.id); if (!seen.has(id) && !pendingDeletes.current.has(id)) next.push(d); });
+      list.forEach((d) => { const id = docKey(d.id); if (!seen.has(id) && !pendingDeletes.current.has(id) && !REMOVED_IDS.has(name + "/" + id)) next.push(d); });
+      REMOVED_IDS.forEach((k) => { const [col, rid] = k.split("/"); if (col === name && !remote.has(rid)) REMOVED_IDS.delete(k); });
       // a removal that the server has now confirmed no longer needs guarding
       pendingDeletes.current.forEach((id) => { if (!remote.has(id)) pendingDeletes.current.delete(id); });
       const map = new Map();
@@ -17136,7 +17139,17 @@ function App() {
     if (waiting) setTimeout(() => toast(t("toast_waiting").replace("{n}", waiting).replace("{machine}", t("one_" + l.category)).replace("{district}", dn(l.district || "")), { type: "info", title: t("ow_waiting") }), 600);
   };
   const toggleListing = (id) => setListings((ls) => ls.map((l) => (l.id === id ? { ...l, available: !l.available } : l)));
-  const removeListing = (id) => { setListings((ls) => ls.filter((l) => l.id !== id)); toast(t("toast_removed")); };
+  const removeListing = (id) => {
+    // delete in Firestore directly (the background sync could miss it and a late server answer put it back)
+    const key = docKey(id);
+    REMOVED_IDS.add(COL.listings + "/" + key);
+    setListings((ls) => ls.filter((l) => l.id !== id));
+    if (FIREBASE_ENABLED) {
+      removeDoc(COL.listings, key).catch((e) => { REMOVED_IDS.delete(COL.listings + "/" + key); cloudFail("listings")(e); });
+      removeDoc(COL.contacts, key).catch(() => { /* no private contact record, or not ours to delete */ });
+    }
+    toast(t("toast_removed"));
+  };
 
   const routedOpen = uid ? shownRequests.filter((r) => r.status === "open" && Array.isArray(r.matchedOwnerUids) && r.matchedOwnerUids.includes(uid) && !(r.offers || []).some((o) => o.uid === uid)).length : 0;
   const pendingCount = ownerBookings.filter((b) => b.status === "sent").length + routedOpen;
